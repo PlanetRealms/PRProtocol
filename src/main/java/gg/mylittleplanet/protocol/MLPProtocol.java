@@ -12,6 +12,8 @@ public final class MLPProtocol {
     public static MLPProtocol INSTANCE;
 
     private final Logger logger = Logger.getLogger("MLPProtocol");
+    private final @NotNull String serverId;
+    private final @NotNull ServerType serverType;
 
     public static MLPProtocol init(@NotNull MLPProtocol instance) {
         if (INSTANCE != null)
