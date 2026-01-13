@@ -2,12 +2,43 @@ package gg.mylittleplanet.protocol.event;
 
 import com.google.gson.Gson;
 import com.rabbitmq.client.Channel;
+import gg.mylittleplanet.commons.logger.DebugLogger;
 import gg.mylittleplanet.event.impl.rabbitmq.RabbitEventBus;
+import gg.mylittleplanet.protocol.DebugSourceImpl;
+import gg.mylittleplanet.protocol.MLPProtocol;
 import org.jetbrains.annotations.NotNull;
 
 public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
+    private final DebugLogger debugLogger = MLPProtocol.INSTANCE.getDebugLogger();
 
     public ProtocolEventBus(@NotNull String exchangeName, @NotNull Gson gson, @NotNull Channel channel, @NotNull String instanceId) {
         super(exchangeName, gson, channel, instanceId, ProtocolEvent.class);
+    }
+
+    @Override
+    public void post(@NotNull ProtocolEvent event) {
+        final String className = event.getClass().getSimpleName();
+        debugLogger.debug(
+                DebugSourceImpl.PROTOCOL_EVENT_BUS,
+                "Posting event: %s".formatted(className)
+        );
+        this.handlePlanetEventDebug(event, "Posting of planet event: %s".formatted(event));
+        super.post(event);
+    }
+
+    @Override
+    public void postToServer(@NotNull ProtocolEvent event, @NotNull String targetInstance) {
+        final String className = event.getClass().getSimpleName();
+        debugLogger.debug(
+                DebugSourceImpl.PROTOCOL_EVENT_BUS,
+                "Posting event to server: %s -> %s".formatted(className, targetInstance)
+        );
+        this.handlePlanetEventDebug(event, "Posting of planet event to server: %s -> %s".formatted(event, targetInstance));
+        super.postToServer(event, targetInstance);
+    }
+
+    private void handlePlanetEventDebug(@NotNull ProtocolEvent event, @NotNull String msg) {
+        if (event.getClass().getSimpleName().toLowerCase().contains("planet"))
+            debugLogger.debug(DebugSourceImpl.PLANET_EVENTS, msg);
     }
 }

@@ -8,6 +8,6 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @Getter
-public abstract class PlayerEvent extends ProtocolEvent {
+public abstract class ProtocolPlayerEvent extends ProtocolEvent {
     private final @NotNull UUID playerId;
 }

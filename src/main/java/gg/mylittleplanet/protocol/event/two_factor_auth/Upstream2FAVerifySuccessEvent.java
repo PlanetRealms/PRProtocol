@@ -1,4 +1,4 @@
-package gg.mylittleplanet.protocol.event.proxy.two_factor_auth;
+package gg.mylittleplanet.protocol.event.two_factor_auth;
 
 import gg.mylittleplanet.protocol.event.ProtocolEvent;
 import lombok.Getter;
@@ -13,11 +13,6 @@ import java.util.UUID;
  */
 @RequiredArgsConstructor
 @Getter
-public class Proxy2FAVerifySuccessEvent extends ProtocolEvent {
+public class Upstream2FAVerifySuccessEvent extends ProtocolEvent {
     private final @NotNull UUID playerId;
-
-    @Override
-    public @NotNull String getEventId() {
-        return "2fa_verify_success";
-    }
 }
