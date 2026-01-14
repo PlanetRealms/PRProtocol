@@ -10,6 +10,7 @@ import org.jetbrains.annotations.NotNull;
 @RequiredArgsConstructor
 public final class MLPProtocol {
     public static MLPProtocol INSTANCE;
+    public static final String PROXY_SEVER_ID = "proxy";
 
     private final DebugLogger debugLogger;
     private final @NotNull String serverId;

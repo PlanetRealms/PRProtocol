@@ -8,8 +8,10 @@ import gg.mylittleplanet.protocol.DebugSourceImpl;
 import gg.mylittleplanet.protocol.MLPProtocol;
 import org.jetbrains.annotations.NotNull;
 
+import static gg.mylittleplanet.protocol.MLPProtocol.INSTANCE;
+
 public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
-    private final DebugLogger debugLogger = MLPProtocol.INSTANCE.getDebugLogger();
+    private final DebugLogger debugLogger = INSTANCE.getDebugLogger();
 
     public ProtocolEventBus(@NotNull String exchangeName, @NotNull Gson gson, @NotNull Channel channel, @NotNull String instanceId) {
         super(exchangeName, gson, channel, instanceId, ProtocolEvent.class);
@@ -35,6 +37,10 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
         );
         this.handlePlanetEventDebug(event, "Posting of planet event to server: %s -> %s".formatted(event, targetInstance));
         super.postToServer(event, targetInstance);
+    }
+
+    public void postToUpstream(@NotNull ProtocolEvent event) {
+        this.postToServer(event, MLPProtocol.PROXY_SEVER_ID);
     }
 
     private void handlePlanetEventDebug(@NotNull ProtocolEvent event, @NotNull String msg) {
