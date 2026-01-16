@@ -2,6 +2,7 @@ package gg.mylittleplanet.protocol.event;
 
 import gg.mylittleplanet.event.impl.rabbitmq.RabbitEvent;
 import gg.mylittleplanet.protocol.server.ProtocolServerType;
+import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
 import static gg.mylittleplanet.protocol.MLPProtocol.INSTANCE;
@@ -12,14 +13,8 @@ import static gg.mylittleplanet.protocol.MLPProtocol.INSTANCE;
  * upstream events go to proxy
  * downstream events go to backends
  */
+@Getter
 public abstract class ProtocolEvent implements RabbitEvent {
-
-    @Override
-    public @NotNull String getOriginServerId() {
-        return INSTANCE.getServerId();
-    }
-
-    public @NotNull ProtocolServerType getServerType() {
-        return INSTANCE.getServerType();
-    }
+    private final @NotNull String originServerId = INSTANCE.getServerId();
+    private final @NotNull ProtocolServerType originServerType = INSTANCE.getServerType();
 }
