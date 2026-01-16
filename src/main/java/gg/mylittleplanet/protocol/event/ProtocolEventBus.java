@@ -14,7 +14,7 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
     private final DebugLogger debugLogger = INSTANCE.getDebugLogger();
 
     public ProtocolEventBus(@NotNull String exchangeName, @NotNull Gson gson, @NotNull Channel channel, @NotNull String instanceId) {
-        super(exchangeName, gson, channel, instanceId, ProtocolEvent.class);
+        super(exchangeName, gson, channel, instanceId);
     }
 
     @Override
