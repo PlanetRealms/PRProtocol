@@ -17,7 +17,6 @@ public record MLPSound(@NotNull Key sound, float volume, float pitch) {
     public void play(@NotNull Audience player) {
         if (volume <= 0) return;
 
-        System.out.println("ACTUALLY PLAY SOUND ON AUDIENCE: " + volume);
         player.playSound(
                 Sound.sound(
                         sound,
