@@ -16,14 +16,35 @@ import org.jetbrains.annotations.NotNull;
 public record MLPSound(@NotNull Key sound, float volume, float pitch) {
     public void play(@NotNull Audience player) {
         if (volume <= 0) return;
-        player.playSound(Sound.sound(
-                sound,
-                Sound.Source.PLAYER,
-                volume,
-                pitch
-        ));
+
+        System.out.println("ACTUALLY PLAY SOUND ON AUDIENCE: " + volume);
+        player.playSound(
+                Sound.sound(
+                        sound,
+                        Sound.Source.PLAYER,
+                        volume,
+                        pitch
+                ),
+                /*
+                 requires this to be present for sound to be played on proxy
+                 https://docs.papermc.io/velocity/dev/pitfalls/#user-content-fnref-sounds-note
+                 "
+                 Playing sounds only works on 1.19.3+ and requires an emitter (Sound.Emitter#self() or another player from the same server).
+                 Player#playSound(Sound) is not implemented, as Adventure’s contract requires sounds to play at the player’s current position. ↩
+                 "
+                */
+                Sound.Emitter.self()
+        );
     }
 
+    /**
+     * Play the sound to the given audience at the given location.
+     * Usually at a specific world and a specific x, y, z there.
+     *
+     * @param player The audience to play the sound to.
+     * @param loc    The location to play the sound at.
+     * @implNote Will not work on proxies as they cannot play sounds at specific locations.
+     */
     public void play(@NotNull Audience player, @NotNull LocationData loc) {
         if (volume <= 0) return;
         player.playSound(Sound.sound(
@@ -42,6 +63,7 @@ public record MLPSound(@NotNull Key sound, float volume, float pitch) {
      * @param x        The x coordinate to play the sound at.
      * @param y        The y coordinate to play the sound at.
      * @param z        The z coordinate to play the sound at.
+     * @implNote Will not work on proxies as they cannot play sounds at specific locations.
      */
     public void play(@NotNull ForwardingAudience audience, double x, double y, double z) {
         if (volume <= 0) return;
@@ -59,6 +81,7 @@ public record MLPSound(@NotNull Key sound, float volume, float pitch) {
      *
      * @param audience     The audience to play the sound to.
      * @param locationData The location to play the sound at.
+     * @implNote Will not work on proxies as they cannot play sounds at specific locations.
      */
     public void play(@NotNull ForwardingAudience audience, @NotNull LocationData locationData) {
         if (volume <= 0) return;
