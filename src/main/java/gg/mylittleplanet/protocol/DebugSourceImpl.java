@@ -48,7 +48,9 @@ public enum DebugSourceImpl implements DebugSource {
     ITEM_WORTH("item_worth"),
     PLANET_VISITORS("planet_visitors"),
     PROTOCOL_COMMUNICATION("protocol_communication"),
-    PLAYER_CONNECTION("player_connection");
+    PLAYER_CONNECTION("player_connection"),
+    PLANET_BALANCING("planet_balancing"),
+    LOBBY_BALANCING("lobby_balancing");
 
     private final @NotNull String id;
 }
