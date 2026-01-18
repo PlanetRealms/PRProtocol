@@ -49,7 +49,8 @@ public enum DebugSourceImpl implements DebugSource {
     PROTOCOL_COMMUNICATION("protocol_communication"),
     PLAYER_CONNECTION("player_connection"),
     PLANET_BALANCING("planet_balancing"),
-    LOBBY_BALANCING("lobby_balancing");
+    LOBBY_BALANCING("lobby_balancing"),
+    COMMAND_ARGUMENTS("command_arguments");
 
     private final @NotNull String id;
 }
