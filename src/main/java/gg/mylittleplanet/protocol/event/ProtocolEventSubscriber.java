@@ -11,7 +11,7 @@ public interface ProtocolEventSubscriber<E extends ProtocolEvent> extends EventS
     @Override
     default void onEvent(@NotNull E e) {
         INSTANCE.getDebugLogger().debug(
-                DebugSourceImpl.PROTOCOL_EVENT_BUS,
+                DebugSourceImpl.PROTOCOL_EVENTS,
                 String.format("Received protocol event: %s", e)
         );
         this.handlePlanetEventDebug(e, "Received of planet event: %s".formatted(e));

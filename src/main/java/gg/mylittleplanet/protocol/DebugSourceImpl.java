@@ -19,11 +19,10 @@ public enum DebugSourceImpl implements DebugSource {
     REFLECTION("reflection"),
     BACKEND_PING("backend_ping"),
     PLAYER_DATA("player_data"),
-    PROTOCOL_EVENT_BUS("protocol_event_bus"),
+    PROTOCOL_EVENTS("protocol_events"),
     PLANET_EVENTS("planet_events"),
     ABILITY("ability"),
     CUSTOM_ACTION("custom_action"),
-    REMOTE_EVENT_BUS("remote_event_bus"),
     LEADERBOARDS("leaderboards"),
     LOOT_EVENT("loot_event"),
     METEOR("meteor"),
@@ -50,7 +49,8 @@ public enum DebugSourceImpl implements DebugSource {
     PLAYER_CONNECTION("player_connection"),
     PLANET_BALANCING("planet_balancing"),
     LOBBY_BALANCING("lobby_balancing"),
-    COMMAND_ARGUMENTS("command_arguments");
+    COMMAND_ARGUMENTS("command_arguments"),
+    REMOTE_EVENTS("remote_events");
 
     private final @NotNull String id;
 }

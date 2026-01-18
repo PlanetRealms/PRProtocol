@@ -21,7 +21,7 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
     public void post(@NotNull ProtocolEvent event) {
         final String className = event.getClass().getSimpleName();
         debugLogger.debug(
-                DebugSourceImpl.PROTOCOL_EVENT_BUS,
+                DebugSourceImpl.PROTOCOL_EVENTS,
                 "Posting event: %s".formatted(className)
         );
         this.handlePlanetEventDebug(event, "Posting of planet event: %s".formatted(event));
@@ -32,7 +32,7 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
     public void postToServer(@NotNull ProtocolEvent event, @NotNull String targetInstance) {
         final String className = event.getClass().getSimpleName();
         debugLogger.debug(
-                DebugSourceImpl.PROTOCOL_EVENT_BUS,
+                DebugSourceImpl.PROTOCOL_EVENTS,
                 "Posting event to server: %s -> %s".formatted(className, targetInstance)
         );
         this.handlePlanetEventDebug(event, "Posting of planet event to server: %s -> %s".formatted(event, targetInstance));
