@@ -44,7 +44,6 @@ public enum DebugSourceImpl implements DebugSource {
     KIT("kit"),
     MENU("menu"),
     ITEM_WORTH("item_worth"),
-    PLANET_VISITORS("planet_visitors"),
     PROTOCOL_COMMUNICATION("protocol_communication"),
     PLAYER_CONNECTION("player_connection"),
     PLANET_BALANCING("planet_balancing"),
