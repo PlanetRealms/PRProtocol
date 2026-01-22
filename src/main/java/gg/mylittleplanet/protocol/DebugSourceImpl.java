@@ -49,7 +49,8 @@ public enum DebugSourceImpl implements DebugSource {
     PLANET_BALANCING("planet_balancing"),
     LOBBY_BALANCING("lobby_balancing"),
     COMMAND_ARGUMENTS("command_arguments"),
-    REMOTE_EVENTS("remote_events");
+    REMOTE_EVENTS("remote_events"),
+    PLAYER_DEFERRED_MESSAGES("player_deferred_messages");
 
     private final @NotNull String id;
 }
