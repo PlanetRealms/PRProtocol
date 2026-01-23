@@ -1,11 +1,15 @@
 package gg.mylittleplanet.protocol.sound;
 
+import gg.mylittleplanet.protocol.DebugSourceImpl;
 import gg.mylittleplanet.protocol.location.LocationData;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.audience.ForwardingAudience;
+import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import org.jetbrains.annotations.NotNull;
+
+import static gg.mylittleplanet.protocol.MLPProtocol.INSTANCE;
 
 /**
  * A class that represents a sound specified in a config file.
@@ -34,6 +38,16 @@ public record MLPSound(@NotNull Key sound, float volume, float pitch) {
                 */
                 Sound.Emitter.self()
         );
+
+        INSTANCE.getDebugLogger().debug(
+                DebugSourceImpl.SOUNDS,
+                "Played sound to %s: sound=%s, volume=%.2f, pitch=%.2f".formatted(
+                        player.get(Identity.NAME),
+                        sound.asString(),
+                        volume,
+                        pitch
+                )
+        );
     }
 
     /**
@@ -52,6 +66,19 @@ public record MLPSound(@NotNull Key sound, float volume, float pitch) {
                 volume,
                 pitch
         ), loc.x(), loc.y(), loc.z());
+
+        INSTANCE.getDebugLogger().debug(
+                DebugSourceImpl.SOUNDS,
+                "Played sound to %s at location (%.2f, %.2f, %.2f): sound=%s, volume=%.2f, pitch=%.2f".formatted(
+                        player.get(Identity.NAME),
+                        loc.x(),
+                        loc.y(),
+                        loc.z(),
+                        sound.asString(),
+                        volume,
+                        pitch
+                )
+        );
     }
 
     /**
@@ -72,6 +99,18 @@ public record MLPSound(@NotNull Key sound, float volume, float pitch) {
                 volume,
                 pitch
         ), x, y, z);
+
+        INSTANCE.getDebugLogger().debug(
+                DebugSourceImpl.SOUNDS,
+                "Played sound to audience at location (%.2f, %.2f, %.2f): sound=%s, volume=%.2f, pitch=%.2f".formatted(
+                        x,
+                        y,
+                        z,
+                        sound.asString(),
+                        volume,
+                        pitch
+                )
+        );
     }
 
     /**
@@ -90,5 +129,17 @@ public record MLPSound(@NotNull Key sound, float volume, float pitch) {
                 volume,
                 pitch
         ), locationData.x(), locationData.y(), locationData.z());
+
+        INSTANCE.getDebugLogger().debug(
+                DebugSourceImpl.SOUNDS,
+                "Played sound to audience at location (%.2f, %.2f, %.2f): sound=%s, volume=%.2f, pitch=%.2f".formatted(
+                        locationData.x(),
+                        locationData.y(),
+                        locationData.z(),
+                        sound.asString(),
+                        volume,
+                        pitch
+                )
+        );
     }
 }

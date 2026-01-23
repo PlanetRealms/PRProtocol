@@ -50,7 +50,8 @@ public enum DebugSourceImpl implements DebugSource {
     LOBBY_BALANCING("lobby_balancing"),
     COMMAND_ARGUMENTS("command_arguments"),
     REMOTE_EVENTS("remote_events"),
-    PLAYER_DEFERRED_MESSAGES("player_deferred_messages");
+    PLAYER_DEFERRED_MESSAGES("player_deferred_messages"),
+    SOUNDS("sounds");
 
     private final @NotNull String id;
 }
