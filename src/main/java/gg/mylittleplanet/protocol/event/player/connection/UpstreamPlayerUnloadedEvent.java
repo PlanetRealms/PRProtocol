@@ -7,12 +7,16 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
+/**
+ * Called from backend to proxy when the player is unloaded.
+ * Used as a response event.
+ */
 @Getter
-public class UpstreamPlayerDisconnectHandledEvent extends ProtocolPlayerEvent {
+public class UpstreamPlayerUnloadedEvent extends ProtocolPlayerEvent {
     private final @Nullable UUID lastPlanetId;
 
-    public UpstreamPlayerDisconnectHandledEvent(@NotNull UUID playerId,
-                                                @Nullable UUID lastPlanetId) {
+    public UpstreamPlayerUnloadedEvent(@NotNull UUID playerId,
+                                       @Nullable UUID lastPlanetId) {
         super(playerId);
         this.lastPlanetId = lastPlanetId;
     }
