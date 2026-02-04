@@ -27,11 +27,6 @@ public abstract class AbstractUsageCommandTree<
         CommandSender
         > extends AbstractCommandTree<Impl, Argument, CommandSender> {
 
-    /**
-     * Message shown on incorrect usage. Use <usage> as placeholder.
-     */
-    protected @NotNull String incorrectUsageMsg = "<red>Incorrect command usage. Correct usage: <usage>";
-
     private final List<AbstractArgumentTree<?, Argument, CommandSender>[]> treeNodes = new ArrayList<>();
 
     /**
@@ -41,18 +36,6 @@ public abstract class AbstractUsageCommandTree<
      */
     public AbstractUsageCommandTree(@NotNull String commandName) {
         super(commandName);
-    }
-
-    /**
-     * Sets the incorrect usage message.
-     *
-     * @param message the message with <usage> placeholder
-     * @return this instance for chaining
-     */
-    @SuppressWarnings("unchecked")
-    public Impl withIncorrectUsageMessage(@NotNull String message) {
-        this.incorrectUsageMsg = message;
-        return (Impl) this;
     }
 
     /**
