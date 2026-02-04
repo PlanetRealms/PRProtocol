@@ -8,5 +8,6 @@ public interface MLPProtocolPlatform {
 
     void registerListener(@NotNull Object listener);
 
-    <E extends ProtocolEvent> void registerRemoteListener(@NotNull Class<?> eventType, @NotNull EventSubscriber<?> subscriber);
+    // we need the generic type E here to ensure type safety when registering the subscriber
+    <E extends ProtocolEvent> void registerRemoteListener(@NotNull Class<E> eventType, @NotNull EventSubscriber<E> subscriber);
 }
