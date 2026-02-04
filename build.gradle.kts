@@ -16,6 +16,7 @@ java {
 
 dependencies {
     implementation("org.jetbrains:annotations:26.0.2")
+    implementation("org.reflections:reflections:0.10.2")
     implementation("gg.mylittleplanet:MLPCommons:0.1-SNAPSHOT:all")
     implementation("gg.mylittleplanet:MLPEvents:0.1-SNAPSHOT")
     compileOnly("com.google.guava:guava:33.3.1-jre")
@@ -41,6 +42,11 @@ publishing {
 }
 
 tasks {
+    shadowJar {
+        relocate("org.reflections", "gg.mylittleplanet.protocol.reflections")
+    }
+
+
     build {
         dependsOn(shadowJar)
     }
