@@ -1,0 +1,116 @@
+package gg.mylittleplanet.protocol.annotation.reflection;
+
+import com.google.gson.GsonBuilder;
+import dev.jorel.commandapi.ExecutableCommand;
+import gg.mylittleplanet.commons.utils.InitializeStatic;
+import gg.mylittleplanet.event.EventSubscriber;
+import gg.mylittleplanet.protocol.MLPProtocolImplementor;
+import gg.mylittleplanet.protocol.annotation.MLPCommand;
+import gg.mylittleplanet.protocol.annotation.MLPJsonAdapter;
+import gg.mylittleplanet.protocol.annotation.MLPListener;
+import gg.mylittleplanet.protocol.annotation.MLPRemoteListener;
+import gg.mylittleplanet.protocol.command.AbstractUsageCommandTree;
+import lombok.experimental.UtilityClass;
+import org.jetbrains.annotations.NotNull;
+import org.reflections.Reflections;
+import org.reflections.scanners.Scanners;
+import org.reflections.util.ClasspathHelper;
+import org.reflections.util.ConfigurationBuilder;
+
+import java.lang.reflect.Modifier;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+
+@UtilityClass
+public class MLPAnnotationsReflection {
+
+    public static <C> @NotNull Map<@NotNull Class<? extends C>, @NotNull C> registerConfigs(@NotNull Class<C> configClazz, @NotNull String packageName) {
+        final Reflections reflections = new Reflections(
+                new ConfigurationBuilder()
+                        .setUrls(ClasspathHelper.forPackage(packageName))
+                        .setScanners(Scanners.SubTypes)
+        );
+
+        return reflections.getSubTypesOf(configClazz)
+                .stream()
+                .filter(clazz -> !clazz.isInterface() && !Modifier.isAbstract(clazz.getModifiers()) || !clazz.isRecord())
+                .map(clazz -> InitializeStatic.initializeAll(clazz).stream()
+                        .filter(instance -> instance.getClass().isAssignableFrom(configClazz))
+                        .map(instance -> (C) instance)
+                        .collect(Collectors.toMap(
+                                instance -> (Class<? extends C>) instance.getClass(),
+                                instance -> instance
+                        ))
+                )
+                .flatMap(map -> map.entrySet().stream())
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
+
+    public static @NotNull Set<@NotNull ExecutableCommand<?, ?>> registerCommands(@NotNull String packageName) {
+        final Reflections reflections = new Reflections(packageName);
+        final Set<Class<?>> commandClasses = reflections.getTypesAnnotatedWith(MLPCommand.class);
+        final Set<ExecutableCommand<?, ?>> registeredCommands = new HashSet<>();
+
+        for (Class<?> clazz : commandClasses) {
+            try {
+                ExecutableCommand<?, ?> command = (ExecutableCommand<?, ?>) clazz.getDeclaredConstructor().newInstance();
+                if (command instanceof AbstractUsageCommandTree<?, ?, ?> tree)
+                    tree.load();
+
+                command.register();
+                registeredCommands.add(command);
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to register command: " + clazz.getName(), e);
+            }
+        }
+        return registeredCommands;
+    }
+
+    public static void registerGsonAdapters(@NotNull String packageName, @NotNull GsonBuilder builder) {
+        final Reflections reflections = new Reflections(packageName);
+        final Set<Class<?>> adapterClasses = reflections.getTypesAnnotatedWith(MLPJsonAdapter.class);
+
+        for (Class<?> clazz : adapterClasses) {
+            try {
+                MLPJsonAdapter annotation = clazz.getAnnotation(MLPJsonAdapter.class);
+                final Object adapter = clazz.getDeclaredConstructor().newInstance();
+                final boolean hierarchy = annotation.hierarchy();
+                final Class<?> type = annotation.value();
+                if (hierarchy)
+                    builder.registerTypeHierarchyAdapter(type, adapter);
+                else builder.registerTypeAdapter(type, adapter);
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to register Gson adapter: " + clazz.getName(), e);
+            }
+        }
+    }
+
+    public static void registerAllListeners(@NotNull MLPProtocolImplementor plugin, @NotNull String packageName) {
+        final Reflections reflections = new Reflections(packageName);
+        // Get classes with either MLPListener or MLPProxyListener annotation
+        final Set<Class<?>> listenerClasses = new HashSet<>();
+        listenerClasses.addAll(reflections.getTypesAnnotatedWith(MLPListener.class));
+        listenerClasses.addAll(reflections.getTypesAnnotatedWith(MLPRemoteListener.class));
+
+        for (Class<?> clazz : listenerClasses) {
+            try {
+                Object instance = clazz.getDeclaredConstructor().newInstance();
+
+                // Register as a velocity listener
+                if (clazz.isAnnotationPresent(MLPListener.class))
+                    plugin.registerPlatformListener(instance);
+
+                // Register as remote event subscriber if it has the MLPProxyListener annotation and implements EventSubscriber
+                if (instance instanceof EventSubscriber<?> subscriber && clazz.isAnnotationPresent(MLPRemoteListener.class)) {
+                    Class<?> eventType = clazz.getAnnotation(MLPRemoteListener.class).value();
+                    plugin.registerRemoteListener(eventType, subscriber);
+                }
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to register listener: " + clazz.getName(), e);
+            }
+        }
+    }
+}
