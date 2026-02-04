@@ -16,9 +16,9 @@ import java.util.function.BiFunction;
 /**
  * Abstract command tree that provides usage help and incorrect usage feedback.
  * Supports nested argument trees and dynamic usage string generation.
- * 
- * @param <Impl> The implementation type (for method chaining)
- * @param <Argument> The argument type for this platform
+ *
+ * @param <Impl>          The implementation type (for method chaining)
+ * @param <Argument>      The argument type for this platform
  * @param <CommandSender> The command sender type for this platform
  */
 public abstract class AbstractUsageCommandTree<
@@ -42,9 +42,8 @@ public abstract class AbstractUsageCommandTree<
      * Called to initialize the command tree. Sets up default executor if none exists.
      */
     public void load() {
-        if (!this.getExecutor().hasAnyExecutors()) {
+        if (!this.getExecutor().hasAnyExecutors())
             this.executesWithHelp((sender, args) -> this.sendHelpUsage(sender, args, null));
-        }
     }
 
     /**
@@ -59,7 +58,7 @@ public abstract class AbstractUsageCommandTree<
      * Platform-specific method to set an executor on an argument that shows help.
      *
      * @param argument the argument to set executor on
-     * @param handler the handler function
+     * @param handler  the handler function
      */
     protected abstract void setArgumentHelpExecutor(
             Argument argument,
@@ -69,7 +68,7 @@ public abstract class AbstractUsageCommandTree<
     /**
      * Platform-specific method to send the usage message to the sender.
      *
-     * @param sender the command sender
+     * @param sender      the command sender
      * @param usageString the formatted usage string
      */
     protected abstract void sendUsageMessage(CommandSender sender, String usageString);
@@ -95,9 +94,8 @@ public abstract class AbstractUsageCommandTree<
             treeNodes.add(trees);
 
             AbstractArgumentTree<?, Argument, CommandSender> combined = trees[trees.length - 1];
-            for (int i = trees.length - 2; i >= 0; --i) {
+            for (int i = trees.length - 2; i >= 0; --i)
                 combined = trees[i].then(combined);
-            }
 
             this.setHelpExecutor(trees);
             return this.then(combined);
@@ -152,7 +150,7 @@ public abstract class AbstractUsageCommandTree<
                         }
 
                         if (pathMatches) {
-                            if (treeNode[currentArgIndex] instanceof AbstractArgument<?, ?, ?, ?> nodeArg 
+                            if (treeNode[currentArgIndex] instanceof AbstractArgument<?, ?, ?, ?> nodeArg
                                     && nodeArg.getExecutor().hasAnyExecutors()) {
                                 shouldSkipHelp = true;
                                 break;
@@ -163,8 +161,8 @@ public abstract class AbstractUsageCommandTree<
 
                 if (!shouldSkipHelp) {
                     final Argument finalArg = (Argument) arg;
-                    
-                    this.setArgumentHelpExecutor(finalArg, (sender, args) -> 
+
+                    this.setArgumentHelpExecutor(finalArg, (sender, args) ->
                             this.sendHelpUsage(sender, args, finalArg, cmdArgs));
                 }
             }
@@ -222,9 +220,8 @@ public abstract class AbstractUsageCommandTree<
                     }
                 }
 
-                for (int i = 0; i < divergeIndex; i++) {
+                for (int i = 0; i < divergeIndex; i++)
                     usageString.append(" ").append(this.getUsageString((AbstractArgument<?, ?, ?, ?>) longestTree[i]));
-                }
 
                 if (divergeIndex < longestTree.length) {
                     int finalDivergeIndex = divergeIndex;
@@ -242,11 +239,8 @@ public abstract class AbstractUsageCommandTree<
                         }
                     }
                 }
-            } else {
-                for (AbstractArgumentTree<?, Argument, CommandSender> argumentTree : longestTree) {
-                    usageString.append(" ").append(this.getUsageString((AbstractArgument<?, ?, ?, ?>) argumentTree));
-                }
-            }
+            } else for (AbstractArgumentTree<?, Argument, CommandSender> argumentTree : longestTree)
+                usageString.append(" ").append(this.getUsageString((AbstractArgument<?, ?, ?, ?>) argumentTree));
         }
 
         this.sendUsageMessage(sender, usageString.toString());
@@ -257,14 +251,12 @@ public abstract class AbstractUsageCommandTree<
      * Returns the usage string for the given argument.
      */
     private String getUsageString(AbstractArgument<?, ?, ?, ?> arg) {
-        if (arg.isOptional()) {
+        if (arg.isOptional())
             return "[" + arg.getNodeName() + "]";
-        }
 
         String[] multiLiterals = getMultiLiteralValues(arg);
-        if (multiLiterals != null) {
+        if (multiLiterals != null)
             return String.join("|", multiLiterals);
-        }
 
         return arg.getHelpString();
     }
