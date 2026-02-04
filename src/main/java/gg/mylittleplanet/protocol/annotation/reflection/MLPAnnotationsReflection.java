@@ -10,6 +10,7 @@ import gg.mylittleplanet.protocol.annotation.MLPJsonAdapter;
 import gg.mylittleplanet.protocol.annotation.MLPListener;
 import gg.mylittleplanet.protocol.annotation.MLPRemoteListener;
 import gg.mylittleplanet.protocol.command.AbstractUsageCommandTree;
+import gg.mylittleplanet.protocol.event.ProtocolEvent;
 import lombok.experimental.UtilityClass;
 import org.jetbrains.annotations.NotNull;
 import org.reflections.Reflections;
@@ -120,11 +121,15 @@ public class MLPAnnotationsReflection {
                 // Register as remote event subscriber if it has the MLPProxyListener annotation and implements EventSubscriber
                 if (instance instanceof EventSubscriber<?> subscriber && clazz.isAnnotationPresent(MLPRemoteListener.class)) {
                     Class<?> eventType = clazz.getAnnotation(MLPRemoteListener.class).value();
-                    plugin.registerRemoteListener(eventType, subscriber);
+                    registerRemoteListener(plugin, eventType, subscriber);
                 }
             } catch (Exception e) {
                 throw new RuntimeException("Failed to register listener: " + clazz.getName(), e);
             }
         }
+    }
+
+    private static <E extends ProtocolEvent> void registerRemoteListener(MLPProtocolPlatform plugin, @NotNull Class<?> eventType, @NotNull EventSubscriber<?> subscriber) {
+        plugin.registerRemoteListener((Class<E>) eventType, (EventSubscriber<E>) subscriber);
     }
 }
