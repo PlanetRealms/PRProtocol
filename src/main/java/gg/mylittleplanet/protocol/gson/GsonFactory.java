@@ -12,9 +12,9 @@ public class GsonFactory extends AbstractGsonFactory {
         return super.newBuilder();
     }
 
-    public @NotNull GsonBuilder withAnnotations(@NotNull String packageName) {
+    public @NotNull GsonBuilder withAnnotations(@NotNull ClassLoader classLoader, @NotNull String packageName) {
         final GsonBuilder builder = this.newBuilder();
-        MLPAnnotationsReflection.registerGsonAdapters(packageName, builder);
+        MLPAnnotationsReflection.registerGsonAdapters(classLoader, packageName, builder);
         return builder;
     }
 }

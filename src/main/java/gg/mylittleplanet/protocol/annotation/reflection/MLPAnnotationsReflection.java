@@ -18,19 +18,18 @@ import org.reflections.util.ClasspathHelper;
 import org.reflections.util.ConfigurationBuilder;
 
 import java.lang.reflect.Modifier;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
 @UtilityClass
 public class MLPAnnotationsReflection {
 
-    public static <C> @NotNull Map<@NotNull Class<? extends C>, @NotNull C> registerConfigs(@NotNull Class<C> configClazz, @NotNull String packageName) {
+    public static <C> @NotNull Map<@NotNull Class<? extends C>, @NotNull C> registerConfigs(@NotNull ClassLoader classLoader, @NotNull Class<C> configClazz, @NotNull String packageName) {
         final Reflections reflections = new Reflections(
                 new ConfigurationBuilder()
-                        .setUrls(ClasspathHelper.forPackage(packageName))
+                        .setUrls(ClasspathHelper.forPackage(packageName, classLoader))
+                        .setClassLoaders(new ClassLoader[]{classLoader})
                         .setScanners(Scanners.SubTypes)
         );
 
@@ -38,7 +37,7 @@ public class MLPAnnotationsReflection {
                 .stream()
                 .filter(clazz -> !clazz.isInterface() && !Modifier.isAbstract(clazz.getModifiers()) || !clazz.isRecord())
                 .map(clazz -> InitializeStatic.initializeAll(clazz).stream()
-                        .filter(instance -> instance.getClass().isAssignableFrom(configClazz))
+                        .filter(instance -> configClazz.isAssignableFrom(instance.getClass()))
                         .map(instance -> (C) instance)
                         .collect(Collectors.toMap(
                                 instance -> (Class<? extends C>) instance.getClass(),
@@ -49,8 +48,13 @@ public class MLPAnnotationsReflection {
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 
-    public static @NotNull Set<@NotNull ExecutableCommand<?, ?>> registerCommands(@NotNull String packageName) {
-        final Reflections reflections = new Reflections(packageName);
+    public static @NotNull Set<@NotNull ExecutableCommand<?, ?>> registerCommands(@NotNull ClassLoader classLoader, @NotNull String packageName) {
+        final Reflections reflections = new Reflections(
+                new ConfigurationBuilder()
+                        .setUrls(ClasspathHelper.forPackage(packageName, classLoader))
+                        .setClassLoaders(new ClassLoader[]{classLoader})
+                        .setScanners(Scanners.TypesAnnotated)
+        );
         final Set<Class<?>> commandClasses = reflections.getTypesAnnotatedWith(MLPCommand.class);
         final Set<ExecutableCommand<?, ?>> registeredCommands = new HashSet<>();
 
@@ -69,8 +73,13 @@ public class MLPAnnotationsReflection {
         return registeredCommands;
     }
 
-    public static void registerGsonAdapters(@NotNull String packageName, @NotNull GsonBuilder builder) {
-        final Reflections reflections = new Reflections(packageName);
+    public static void registerGsonAdapters(@NotNull ClassLoader classLoader, @NotNull String packageName, @NotNull GsonBuilder builder) {
+        final Reflections reflections = new Reflections(
+                new ConfigurationBuilder()
+                        .setUrls(ClasspathHelper.forPackage(packageName, classLoader))
+                        .setClassLoaders(new ClassLoader[]{classLoader})
+                        .setScanners(Scanners.TypesAnnotated)
+        );
         final Set<Class<?>> adapterClasses = reflections.getTypesAnnotatedWith(MLPJsonAdapter.class);
 
         for (Class<?> clazz : adapterClasses) {
@@ -89,7 +98,12 @@ public class MLPAnnotationsReflection {
     }
 
     public static void registerAllListeners(@NotNull MLPProtocolPlatform plugin, @NotNull String packageName) {
-        final Reflections reflections = new Reflections(packageName);
+        final Reflections reflections = new Reflections(
+                new ConfigurationBuilder()
+                        .setUrls(ClasspathHelper.forPackage(packageName, plugin.getClass().getClassLoader()))
+                        .setClassLoaders(new ClassLoader[]{plugin.getClass().getClassLoader()})
+                        .setScanners(Scanners.TypesAnnotated)
+        );
         // Get classes with either MLPListener or MLPProxyListener annotation
         final Set<Class<?>> listenerClasses = new HashSet<>();
         listenerClasses.addAll(reflections.getTypesAnnotatedWith(MLPListener.class));
