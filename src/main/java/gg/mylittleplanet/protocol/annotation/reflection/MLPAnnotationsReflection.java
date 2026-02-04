@@ -4,7 +4,7 @@ import com.google.gson.GsonBuilder;
 import dev.jorel.commandapi.ExecutableCommand;
 import gg.mylittleplanet.commons.utils.InitializeStatic;
 import gg.mylittleplanet.event.EventSubscriber;
-import gg.mylittleplanet.protocol.MLPProtocolImplementor;
+import gg.mylittleplanet.protocol.MLPProtocolPlatform;
 import gg.mylittleplanet.protocol.annotation.MLPCommand;
 import gg.mylittleplanet.protocol.annotation.MLPJsonAdapter;
 import gg.mylittleplanet.protocol.annotation.MLPListener;
@@ -88,7 +88,7 @@ public class MLPAnnotationsReflection {
         }
     }
 
-    public static void registerAllListeners(@NotNull MLPProtocolImplementor plugin, @NotNull String packageName) {
+    public static void registerAllListeners(@NotNull MLPProtocolPlatform plugin, @NotNull String packageName) {
         final Reflections reflections = new Reflections(packageName);
         // Get classes with either MLPListener or MLPProxyListener annotation
         final Set<Class<?>> listenerClasses = new HashSet<>();
@@ -101,7 +101,7 @@ public class MLPAnnotationsReflection {
 
                 // Register as a velocity listener
                 if (clazz.isAnnotationPresent(MLPListener.class))
-                    plugin.registerPlatformListener(instance);
+                    plugin.registerListener(instance);
 
                 // Register as remote event subscriber if it has the MLPProxyListener annotation and implements EventSubscriber
                 if (instance instanceof EventSubscriber<?> subscriber && clazz.isAnnotationPresent(MLPRemoteListener.class)) {
