@@ -51,7 +51,8 @@ public enum DebugSourceImpl implements DebugSource {
     COMMAND_ARGUMENTS("command_arguments"),
     REMOTE_EVENTS("remote_events"),
     PLAYER_DEFERRED_MESSAGES("player_deferred_messages"),
-    SOUNDS("sounds");
+    SOUNDS("sounds"),
+    PLANET_INVITE("planet_invite");
 
     private final @NotNull String id;
 }
