@@ -11,12 +11,12 @@ import gg.mylittleplanet.protocol.annotation.MLPListener;
 import gg.mylittleplanet.protocol.annotation.MLPRemoteListener;
 import gg.mylittleplanet.protocol.command.AbstractUsageCommandTree;
 import gg.mylittleplanet.protocol.event.ProtocolEvent;
+import gg.mylittleplanet.reflections.Reflections;
+import gg.mylittleplanet.reflections.scanners.Scanners;
+import gg.mylittleplanet.reflections.util.ClasspathHelper;
+import gg.mylittleplanet.reflections.util.ConfigurationBuilder;
 import lombok.experimental.UtilityClass;
 import org.jetbrains.annotations.NotNull;
-import org.reflections.Reflections;
-import org.reflections.scanners.Scanners;
-import org.reflections.util.ClasspathHelper;
-import org.reflections.util.ConfigurationBuilder;
 
 import java.lang.reflect.Modifier;
 import java.util.*;
