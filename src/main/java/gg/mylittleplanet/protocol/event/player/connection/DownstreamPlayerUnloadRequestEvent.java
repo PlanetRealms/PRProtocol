@@ -1,6 +1,6 @@
 package gg.mylittleplanet.protocol.event.player.connection;
 
-import gg.mylittleplanet.protocol.event.ProtocolRequestEvent;
+import gg.mylittleplanet.protocol.event.ProtocolEvent;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
@@ -14,7 +14,7 @@ import java.util.UUID;
  */
 @Getter
 @RequiredArgsConstructor
-public class DownstreamPlayerUnloadRequestEvent extends ProtocolRequestEvent<UpstreamPlayerUnloadedEvent> {
+public class DownstreamPlayerUnloadRequestEvent extends ProtocolEvent {
     private final @NotNull UUID playerId;
     private final boolean switchingServers;
 }

@@ -3,18 +3,28 @@ package gg.mylittleplanet.protocol.event;
 import com.google.gson.Gson;
 import com.rabbitmq.client.Channel;
 import gg.mylittleplanet.commons.logger.DebugLogger;
+import gg.mylittleplanet.event.bus.EventBus;
 import gg.mylittleplanet.event.impl.rabbitmq.RabbitEventBus;
+import gg.mylittleplanet.event.registry.EventRegistry;
 import gg.mylittleplanet.protocol.DebugSourceImpl;
 import gg.mylittleplanet.protocol.MLPProtocol;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
+
+import java.util.concurrent.CompletableFuture;
 
 import static gg.mylittleplanet.protocol.MLPProtocol.INSTANCE;
 
 public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
     private final DebugLogger debugLogger = INSTANCE.getDebugLogger();
 
-    public ProtocolEventBus(@NotNull String exchangeName, @NotNull Gson gson, @NotNull Channel channel, @NotNull String instanceId) {
-        super(exchangeName, gson, channel, instanceId);
+    public ProtocolEventBus(@NotNull String exchangeName,
+                            @NotNull Gson gson,
+                            @NotNull Channel channel,
+                            @NotNull String instanceId,
+                            @NotNull EventRegistry<? super ProtocolEvent> registry,
+                            @NotNull EventBus.EventExceptionHandler exceptionHandler) {
+        super(exchangeName, gson, channel, instanceId, registry, exceptionHandler);
     }
 
     @Override
@@ -37,6 +47,16 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
         );
         this.handlePlanetEventDebug(event, "Posting of planet event to server: %s -> %s".formatted(event, targetInstance));
         super.postToServer(event, targetInstance);
+    }
+
+    @Override
+    public <R extends ProtocolEvent> CompletableFuture<R> request(@NonNull ProtocolEvent event, @NotNull String targetInstance, @NotNull Class<R> responseType) {
+        final String className = event.getClass().getSimpleName();
+        debugLogger.debug(
+                DebugSourceImpl.PROTOCOL_EVENTS,
+                "Posting request event to server: %s -> %s".formatted(className, targetInstance)
+        );
+        return super.request(event, targetInstance, responseType);
     }
 
     public void postToUpstream(@NotNull ProtocolEvent event) {

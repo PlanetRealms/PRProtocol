@@ -1,6 +1,6 @@
 package gg.mylittleplanet.protocol.event.player.connection;
 
-import gg.mylittleplanet.protocol.event.ProtocolRequestEvent;
+import gg.mylittleplanet.protocol.event.ProtocolEvent;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
@@ -11,7 +11,7 @@ import java.util.UUID;
  * The response must be a {@link UpstreamPlayerLoadedEvent}.
  */
 @Getter
-public class DownstreamPlayerLoadRequestEvent extends ProtocolRequestEvent<UpstreamPlayerLoadedEvent> {
+public class DownstreamPlayerLoadRequestEvent extends ProtocolEvent {
     private final @NotNull UUID playerId;
     private final boolean initialJoin;
 

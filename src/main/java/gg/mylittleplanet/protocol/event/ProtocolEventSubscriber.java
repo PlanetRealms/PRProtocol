@@ -8,7 +8,7 @@ import java.util.concurrent.CompletableFuture;
 
 import static gg.mylittleplanet.protocol.MLPProtocol.INSTANCE;
 
-public interface ProtocolEventSubscriber<E extends ProtocolEvent> extends EventSubscriber<E> {
+public interface ProtocolEventSubscriber<E extends ProtocolEvent> extends EventSubscriber<E, Void> {
 
     @Override
     default @NotNull CompletableFuture<Void> onEvent(@NotNull E e) {
