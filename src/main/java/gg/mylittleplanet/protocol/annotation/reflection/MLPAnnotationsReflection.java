@@ -17,10 +17,6 @@ import gg.mylittleplanet.reflections.util.ClasspathHelper;
 import gg.mylittleplanet.reflections.util.ConfigurationBuilder;
 import lombok.experimental.UtilityClass;
 import org.jetbrains.annotations.NotNull;
-<<<<<<< dev_l3st4t
-=======
-
->>>>>>> main
 import java.lang.reflect.Modifier;
 import java.util.*;
 import java.util.stream.Collectors;
