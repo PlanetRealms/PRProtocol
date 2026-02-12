@@ -11,7 +11,6 @@ import gg.mylittleplanet.event.registry.EventRegistry;
 import gg.mylittleplanet.protocol.DebugSourceImpl;
 import gg.mylittleplanet.protocol.MLPProtocol;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -52,7 +51,7 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
     }
 
     @Override
-    public <R, G extends RabbitEvent & RPCEvent<R>> CompletableFuture<R> postAndWaitForResponse(@NonNull G event, @NotNull String targetInstance) {
+    public <R, G extends RabbitEvent & RPCEvent<R>> CompletableFuture<R> postAndWaitForResponse(@NotNull G event, @NotNull String targetInstance) {
         final String className = event.getClass().getSimpleName();
         debugLogger.debug(
                 DebugSourceImpl.PROTOCOL_EVENTS,
