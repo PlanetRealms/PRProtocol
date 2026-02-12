@@ -17,7 +17,7 @@ java {
 dependencies {
     implementation("org.jetbrains:annotations:26.0.2")
     implementation("gg.mylittleplanet:MLPCommons:0.1-SNAPSHOT:all") {
-        exclude("dev.morphia.morphia", "morphia-core")
+        exclude("com.github.ThomasWega.morphia", "morphia-core")
     }
     implementation("gg.mylittleplanet:MLPEvents:0.1-SNAPSHOT")
     compileOnly("com.google.guava:guava:33.3.1-jre")
