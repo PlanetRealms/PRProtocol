@@ -3,6 +3,7 @@ package gg.mylittleplanet.protocol.event.player;
 import gg.mylittleplanet.protocol.event.ProtocolEvent;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import net.kyori.adventure.text.Component;
 
 /**
  * This represents an event sent from backend to broadcast a message to all players.
@@ -10,5 +11,5 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 @Getter
 public class UpstreamPlayerBroadcastEvent extends ProtocolEvent {
-    private final String message;
+    private final Component message;
 }
