@@ -1,6 +1,6 @@
 package gg.mylittleplanet.protocol.event.planet;
 
-import gg.mylittleplanet.protocol.event.ProtocolEvent;
+import gg.mylittleplanet.protocol.event.ProtocolRPCEvent;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
@@ -12,12 +12,17 @@ import java.util.UUID;
  * The response must be a {@link UpstreamPlanetLoadEvent}.
  */
 @Getter
-public class DownstreamPlanetRequestLoadEvent extends ProtocolEvent {
+public class DownstreamPlanetRequestLoadEvent extends ProtocolRPCEvent<UpstreamPlanetLoadEvent> {
     private final @NotNull UUID planetId;
     private final @Nullable UUID loader;
 
     public DownstreamPlanetRequestLoadEvent(@NotNull UUID planetId, @Nullable UUID loader) {
         this.planetId = planetId;
         this.loader = loader;
+    }
+
+    @Override
+    public @NotNull Class<UpstreamPlanetLoadEvent> getResponseType() {
+        return UpstreamPlanetLoadEvent.class;
     }
 }

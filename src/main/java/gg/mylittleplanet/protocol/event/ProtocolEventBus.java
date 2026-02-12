@@ -4,7 +4,9 @@ import com.google.gson.Gson;
 import com.rabbitmq.client.Channel;
 import gg.mylittleplanet.commons.logger.DebugLogger;
 import gg.mylittleplanet.event.bus.EventBus;
+import gg.mylittleplanet.event.impl.rabbitmq.RabbitEvent;
 import gg.mylittleplanet.event.impl.rabbitmq.RabbitEventBus;
+import gg.mylittleplanet.event.impl.rabbitmq.rpc.RPCEvent;
 import gg.mylittleplanet.event.registry.EventRegistry;
 import gg.mylittleplanet.protocol.DebugSourceImpl;
 import gg.mylittleplanet.protocol.MLPProtocol;
@@ -22,9 +24,9 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
                             @NotNull Gson gson,
                             @NotNull Channel channel,
                             @NotNull String instanceId,
-                            @NotNull EventRegistry<? super ProtocolEvent> registry,
-                            @NotNull EventBus.EventExceptionHandler exceptionHandler) {
-        super(exchangeName, gson, channel, instanceId, registry, exceptionHandler);
+                            @NotNull EventBus<? super ProtocolEvent> eventBus,
+                            @NotNull EventRegistry<? super ProtocolEvent> eventRegistry) {
+        super(exchangeName, gson, channel, instanceId, eventBus, eventRegistry);
     }
 
     @Override
@@ -50,13 +52,13 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
     }
 
     @Override
-    public <R extends ProtocolEvent> CompletableFuture<R> request(@NonNull ProtocolEvent event, @NotNull String targetInstance, @NotNull Class<R> responseType) {
+    public <R, G extends RabbitEvent & RPCEvent<R>> CompletableFuture<R> postAndWaitForResponse(@NonNull G event, @NotNull String targetInstance) {
         final String className = event.getClass().getSimpleName();
         debugLogger.debug(
                 DebugSourceImpl.PROTOCOL_EVENTS,
                 "Posting request event to server: %s -> %s".formatted(className, targetInstance)
         );
-        return super.request(event, targetInstance, responseType);
+        return super.postAndWaitForResponse(event, targetInstance);
     }
 
     public void postToUpstream(@NotNull ProtocolEvent event) {
