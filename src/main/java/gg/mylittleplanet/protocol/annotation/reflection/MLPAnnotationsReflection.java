@@ -128,7 +128,7 @@ public class MLPAnnotationsReflection {
         }
     }
 
-    private static <E extends ProtocolEvent, R extends ProtocolEvent> void registerRemoteListener(MLPProtocolPlatform plugin, @NotNull Class<?> eventType, @NotNull EventSubscriber<?, ?> subscriber) {
+    private static <E extends ProtocolEvent, R> void registerRemoteListener(MLPProtocolPlatform plugin, @NotNull Class<?> eventType, @NotNull EventSubscriber<?, ?> subscriber) {
         plugin.registerRemoteListener((Class<E>) eventType, (EventSubscriber<E, R>) subscriber);
     }
 }
