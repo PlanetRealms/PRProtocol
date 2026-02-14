@@ -51,7 +51,6 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
     }
 
     @Override
-    // FIXME rename to postToServerAndWaitForResponse. postToServerAndWaitForResponse will be when we have global RPC
     public <R, G extends RabbitEvent & RPCEvent<R>> CompletableFuture<R> postToServerAndWaitForResponse(@NotNull G event, @NotNull String targetInstance) {
         final String className = event.getClass().getSimpleName();
         debugLogger.debug(
