@@ -5,6 +5,7 @@ import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.lang.reflect.Type;
 import java.util.UUID;
 
 /**
@@ -22,7 +23,7 @@ public class DownstreamPlanetRequestLoadEvent extends ProtocolRPCEvent<UpstreamP
     }
 
     @Override
-    public @NotNull Class<UpstreamPlanetLoadEvent> getResponseType() {
+    public @NotNull Type getResponseType() {
         return UpstreamPlanetLoadEvent.class;
     }
 }

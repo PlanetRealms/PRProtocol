@@ -4,6 +4,7 @@ import gg.mylittleplanet.protocol.event.ProtocolRPCEvent;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
+import java.lang.reflect.Type;
 import java.util.UUID;
 
 /**
@@ -21,7 +22,7 @@ public class DownstreamPlayerLoadRequestEvent extends ProtocolRPCEvent<Boolean> 
     }
 
     @Override
-    public @NotNull Class<Boolean> getResponseType() {
+    public @NotNull Type getResponseType() {
         return Boolean.class;
     }
 }
