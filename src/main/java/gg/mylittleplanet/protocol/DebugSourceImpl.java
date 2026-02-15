@@ -52,7 +52,8 @@ public enum DebugSourceImpl implements DebugSource {
     REMOTE_EVENTS("remote_events"),
     PLAYER_DEFERRED_MESSAGES("player_deferred_messages"),
     SOUNDS("sounds"),
-    PLANET_INVITE("planet_invite");
+    PLANET_INVITE("planet_invite"),
+    PLAYER_CHAT("player_chat");
 
     private final @NotNull String id;
 }
