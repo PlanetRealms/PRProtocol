@@ -53,7 +53,8 @@ public enum DebugSourceImpl implements DebugSource {
     PLAYER_DEFERRED_MESSAGES("player_deferred_messages"),
     SOUNDS("sounds"),
     PLANET_INVITE("planet_invite"),
-    PLAYER_CHAT("player_chat");
+    PLAYER_CHAT("player_chat"),
+    ITEM_SCANNER("item_scanner");
 
     private final @NotNull String id;
 }
