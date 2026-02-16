@@ -14,7 +14,6 @@ import static gg.mylittleplanet.protocol.MLPProtocol.INSTANCE;
  * downstream events go to backends
  */
 @Getter
-public abstract class ProtocolRPCEvent<R> implements RPCEvent<R> {
-    private final @NotNull String originServerId = INSTANCE.getServerId();
-    private final @NotNull ProtocolServerType originServerType = INSTANCE.getServerType();
+public abstract class ProtocolRPCEvent<R> extends ProtocolEvent implements RPCEvent<R> {
+
 }
