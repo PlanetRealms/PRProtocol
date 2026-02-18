@@ -7,6 +7,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
+/**
+ * Notifies the proxy that the trade was canceled by a player.
+ */
 @RequiredArgsConstructor
 @Getter
 public class UpstreamPlayerTradeCancelEvent extends ProtocolEvent {

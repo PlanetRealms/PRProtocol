@@ -7,6 +7,10 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
+/**
+ * Change the status of acceptance from a player, fired from backend
+ * so proxy can know the status.
+ */
 @RequiredArgsConstructor
 @Getter
 public class UpstreamPlayerTradeSetAcceptEvent extends ProtocolEvent {
