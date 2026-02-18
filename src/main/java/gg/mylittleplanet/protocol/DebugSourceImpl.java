@@ -54,7 +54,8 @@ public enum DebugSourceImpl implements DebugSource {
     SOUNDS("sounds"),
     PLANET_INVITE("planet_invite"),
     PLAYER_CHAT("player_chat"),
-    ITEM_SCANNER("item_scanner");
+    ITEM_SCANNER("item_scanner"),
+    PET("pet");
 
     private final @NotNull String id;
 }
