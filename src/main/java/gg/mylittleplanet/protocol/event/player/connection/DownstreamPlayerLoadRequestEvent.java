@@ -1,6 +1,6 @@
 package gg.mylittleplanet.protocol.event.player.connection;
 
-import gg.mylittleplanet.protocol.event.ProtocolRPCEvent;
+import gg.mylittleplanet.protocol.event.ProtocolPlayerRPCEvent;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
@@ -12,12 +12,11 @@ import java.util.UUID;
  * The response must be a boolean.
  */
 @Getter
-public class DownstreamPlayerLoadRequestEvent extends ProtocolRPCEvent<Boolean> {
-    private final @NotNull UUID playerId;
+public class DownstreamPlayerLoadRequestEvent extends ProtocolPlayerRPCEvent<Boolean> {
     private final boolean initialJoin;
 
     public DownstreamPlayerLoadRequestEvent(@NotNull UUID playerId, boolean initialJoin) {
-        this.playerId = playerId;
+        super(playerId);
         this.initialJoin = initialJoin;
     }
 

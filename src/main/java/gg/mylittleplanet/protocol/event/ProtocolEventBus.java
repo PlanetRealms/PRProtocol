@@ -64,6 +64,10 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
         this.postToServer(event, MLPProtocol.PROXY_SEVER_ID);
     }
 
+    public <R, G extends RabbitEvent & RPCEvent<R>> CompletableFuture<R> postToUpstreamAndWaitForResponse(@NotNull G event) {
+        return this.postToServerAndWaitForResponse(event, MLPProtocol.PROXY_SEVER_ID);
+    }
+
     private void handlePlanetEventDebug(@NotNull ProtocolEvent event, @NotNull String msg) {
         if (event.getClass().getSimpleName().toLowerCase().contains("planet"))
             debugLogger.debug(DebugSourceImpl.PLANET_EVENTS, msg);
