@@ -56,7 +56,6 @@ public enum DebugSourceImpl implements DebugSource {
     PLAYER_CHAT("player_chat"),
     ITEM_SCANNER("item_scanner"),
     PET("pet"),
-    SERVER_REDIRECT("server_redirect"),
     PLAYER_TRADE("player_trade");
 
     private final @NotNull String id;
