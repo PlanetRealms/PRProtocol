@@ -1,22 +1,23 @@
 package gg.mylittleplanet.protocol.event.player.connection;
 
-import gg.mylittleplanet.protocol.event.ProtocolRPCEvent;
+import gg.mylittleplanet.protocol.event.ProtocolPlayerRPCEvent;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
 /**
  * Called from proxy to backend to request a player unload.
- * This is used to unlock the player data.
  * If the player is disconnecting, {@link DownstreamPlayerDisconnectEvent} fires after this.
  */
 @Getter
-@RequiredArgsConstructor
-public class DownstreamPlayerUnloadRequestEvent extends ProtocolRPCEvent<UpstreamPlayerUnloadedEvent> {
-    private final @NotNull UUID playerId;
+public class DownstreamPlayerUnloadRequestEvent extends ProtocolPlayerRPCEvent<UpstreamPlayerUnloadedEvent> {
     private final boolean switchingServers;
+
+    public DownstreamPlayerUnloadRequestEvent(@NotNull UUID playerId, boolean switchingServers) {
+        super(playerId);
+        this.switchingServers = switchingServers;
+    }
 
     @Override
     public @NotNull Class<UpstreamPlayerUnloadedEvent> getResponseType() {
