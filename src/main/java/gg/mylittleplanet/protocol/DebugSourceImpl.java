@@ -56,5 +56,6 @@ public enum DebugSourceImpl implements DebugSource {
     PLAYER_CHAT,
     ITEM_SCANNER,
     PET,
+    PET_SOCKET,
     PLAYER_TRADE
 }
