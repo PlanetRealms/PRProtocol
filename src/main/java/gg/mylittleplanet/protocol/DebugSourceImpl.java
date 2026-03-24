@@ -55,6 +55,7 @@ public enum DebugSourceImpl implements DebugSource {
     PLANET_INVITE,
     PLAYER_CHAT,
     ITEM_SCANNER,
+    ITEM_DB,
     PET,
     PET_SOCKET,
     PLAYER_TRADE
