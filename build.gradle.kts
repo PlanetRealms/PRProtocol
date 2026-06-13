@@ -17,17 +17,17 @@ java {
 
 dependencies {
     implementation("org.jetbrains:annotations:26.0.2")
-    implementation("gg.mylittleplanet:MLPCommons:0.1-SNAPSHOT:all") {
+    implementation("com.planetrealms:PRCommons:0.1-SNAPSHOT:all") {
         exclude("dev.morphia.morphia", "morphia-core")
     }
-    implementation("gg.mylittleplanet:MLPEvents:0.1-SNAPSHOT")
+    implementation("com.planetrealms:PREvents:0.1-SNAPSHOT")
     compileOnly("com.google.guava:guava:33.3.1-jre")
     compileOnly("com.google.code.gson:gson:2.10.1")
     compileOnly("net.kyori:adventure-api:4.26.1")
     compileOnly("dev.jorel:commandapi-core:11.1.0")
 }
 
-group = "gg.mylittleplanet"
+group = "com.planetrealms"
 version = "0.1-SNAPSHOT"
 description = "Project which contains all necessary classes which are used in both backend and proxy code. Mainly used for eventing reasons"
 java.sourceCompatibility = JavaVersion.VERSION_21
