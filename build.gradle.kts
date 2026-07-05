@@ -20,10 +20,9 @@ dependencies {
     implementation("com.planetrealms:PRCommons:0.1-SNAPSHOT:all") {
         exclude("dev.morphia.morphia", "morphia-core")
     }
-    implementation("com.planetrealms:PREvents:0.1-SNAPSHOT")
-    compileOnly("com.google.guava:guava:33.3.1-jre")
-    compileOnly("com.google.code.gson:gson:2.10.1")
-    compileOnly("net.kyori:adventure-api:4.26.1")
+    api("com.planetrealms:PREvents:0.1-SNAPSHOT")
+    api("com.google.code.gson:gson:2.10.1")
+    api("net.kyori:adventure-api:4.26.1")
     compileOnly("dev.jorel:commandapi-core:11.1.0")
 }
 
