@@ -1,8 +1,8 @@
 plugins {
     `java-library`
     `maven-publish`
-    id("io.freefair.lombok") version "8.14"
-    id("com.gradleup.shadow") version "9.1.0"
+    id("io.freefair.lombok") version "9.5.0"
+    id("com.gradleup.shadow") version "9.6.0"
 }
 
 repositories {
@@ -11,38 +11,45 @@ repositories {
     maven("https://jitpack.io")
 }
 
+val javaVersion = 21
+
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
 }
 
 dependencies {
-    implementation("org.jetbrains:annotations:26.0.2")
-    implementation("com.planetrealms:PRCommons:0.1-SNAPSHOT:all") {
-        exclude("dev.morphia.morphia", "morphia-core")
-    }
-    api("com.planetrealms:PREvents:0.1-SNAPSHOT")
-    api("com.google.code.gson:gson:2.10.1")
-    api("net.kyori:adventure-api:4.26.1")
-    compileOnly("dev.jorel:commandapi-core:11.1.0")
+    implementation("org.jetbrains:annotations:26.1.0")
+    implementation("com.planetrealms:PRCommons-shadow:0.1-SNAPSHOT")
+    implementation("com.planetrealms:PREvents:0.1-SNAPSHOT")
+    compileOnly("net.kyori:adventure-api:5.2.0")
+    compileOnly("dev.jorel:commandapi-core:11.2.0")
 }
 
 group = "com.planetrealms"
 version = "0.1-SNAPSHOT"
-description = "Project which contains all necessary classes which are used in both backend and proxy code. Mainly used for eventing reasons"
-java.sourceCompatibility = JavaVersion.VERSION_21
+description =
+    "Project which contains all necessary classes which are used in both backend and proxy code. Mainly used for eventing reasons"
 
 publishing {
     publications {
-        create<MavenPublication>("maven") {
+        create<MavenPublication>("shadow") {
+            from(components["shadow"])
             groupId = group.toString()
-            artifactId = rootProject.name
-            version = version
-            from(components["java"])
+            // Doing this to fix my local issue where IDE doesn't resolve it correctly in other projects
+            artifactId = rootProject.name + "-shadow"
+            version = version.toString()
         }
     }
 }
 
 tasks {
+    jar {
+        enabled = false
+    }
+    shadowJar {
+        archiveClassifier.set("")
+    }
+
     build {
         dependsOn(shadowJar)
     }
@@ -50,7 +57,7 @@ tasks {
     compileJava {
         options.encoding = Charsets.UTF_8.name()
 
-        options.release.set(21)
+        options.release.set(javaVersion)
     }
     javadoc {
         options.encoding = Charsets.UTF_8.name()

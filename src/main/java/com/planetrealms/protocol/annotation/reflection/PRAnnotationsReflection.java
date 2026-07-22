@@ -11,12 +11,13 @@ import com.planetrealms.protocol.annotation.PRListener;
 import com.planetrealms.protocol.annotation.PRRemoteListener;
 import com.planetrealms.protocol.command.AbstractUsageCommandTree;
 import com.planetrealms.protocol.event.ProtocolEvent;
+import lombok.experimental.UtilityClass;
+import org.jetbrains.annotations.NotNull;
 import com.planetrealms.reflections.Reflections;
 import com.planetrealms.reflections.scanners.Scanners;
 import com.planetrealms.reflections.util.ClasspathHelper;
 import com.planetrealms.reflections.util.ConfigurationBuilder;
-import lombok.experimental.UtilityClass;
-import org.jetbrains.annotations.NotNull;
+
 import java.lang.reflect.Modifier;
 import java.util.*;
 import java.util.stream.Collectors;
