@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 @Getter
 public enum ProtocolServerType {
     PROXY(false, false),
+    LIMBO(false, false),
     LOBBY(false, true),
     PLANETS(true, false),
     NETHER(false, true);
