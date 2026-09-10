@@ -1,6 +1,5 @@
 package com.planetrealms.protocol.event.player;
 
-import com.planetrealms.protocol.ProtocolPlayersEvent;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;

@@ -8,7 +8,7 @@ import com.planetrealms.event.impl.rabbitmq.RabbitEvent;
 import com.planetrealms.event.impl.rabbitmq.RabbitEventBus;
 import com.planetrealms.event.impl.rabbitmq.rpc.RPCEvent;
 import com.planetrealms.event.registry.EventRegistry;
-import com.planetrealms.protocol.DebugSourceImpl;
+import com.planetrealms.protocol.logging.DebugSourceImpl;
 import com.planetrealms.protocol.PRProtocol;
 import org.jetbrains.annotations.NotNull;
 

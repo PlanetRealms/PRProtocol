@@ -1,6 +1,5 @@
 package com.planetrealms.protocol.event.player;
 
-import com.planetrealms.protocol.ProtocolPlayersEvent;
 import com.planetrealms.protocol.sound.PRSound;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;

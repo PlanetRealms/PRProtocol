@@ -1,4 +1,4 @@
-package com.planetrealms.protocol;
+package com.planetrealms.protocol.logging;
 
 import com.planetrealms.commons.logger.DebugSource;
 import lombok.Getter;
@@ -13,55 +13,55 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 @Getter
 public enum DebugSourceImpl implements DebugSource {
-    RABBITMQ,
     UNKNOWN,
     TEST,
-    REFLECTION,
-    BACKEND_PING,
-    PLAYER_DATA,
+    RABBITMQ,
+    CONFIG,
+
+    SERVER_CONNECTION,
+    BALANCED_SERVER_FINDER,
+    
     PROTOCOL_EVENTS,
     PLANET_EVENTS,
-    ABILITY,
-    CUSTOM_ACTION,
+    REMOTE_EVENTS,
+    
     LEADERBOARDS,
-    LOOT_EVENT,
-    METEOR,
-    PLANET_CROPS,
-    PLANET_DATA,
+    LOOT_DROP_EVENT,
+    NETHER_METEOR,
+    
+    TICK_BALANCED_TASKS,
+
     PLANET_INSTANCE,
+    PLANET_DATA,
+    PLANET_LEVEL,
+    PLANET_POINTS,
     PLANET_ACTION,
-    PLANET_CONFIG,
-    PLANET_SKILLS,
+    PLANET_SKILLS_LEVEL,
     PLANET_UPGRADES,
-    PLANET_WORLD,
     PLANET_BANK,
-    PLANET_COMMANDS,
+    PLANET_INVITE,
+    PLANET_TAG,
+    PLANET_CROPS,
+
+    PLAYER_DATA,
     PLAYER_TP,
-    OFFLINE_PLAYER_TP,
     PLAYER_ECONOMY,
     PLAYER_HOMES,
-    TICK_LOAD_DISTRIBUTOR,
-    KIT,
-    MENU,
-    ITEM_WORTH,
-    PROTOCOL_COMMUNICATION,
     PLAYER_CONNECTION,
-    QUEUE,
-    SOCIAL_BALANCING,
-    SERVER_ROUTING,
-    PLANET_BALANCING,
-    LOBBY_BALANCING,
-    COMMAND_ARGUMENTS,
-    REMOTE_EVENTS,
+    PLAYER_CONNECTION_QUEUE,
+    PLAYER_CHAT_PM_REPLY,
+    PLAYER_TRADE,
     PLAYER_DEFERRED_MESSAGES,
+
+    ABILITY,
+    CUSTOM_ACTION,
     SOUNDS,
-    PLANET_INVITE,
-    PLAYER_CHAT,
+    COMMAND_ARGUMENTS,
+    
     ITEM_SCANNER,
     ITEM_DB,
+    
     PET,
+    PET_EGG,
     PET_SOCKET,
-    PLAYER_TRADE,
-    PLANET_TAG,
-    ADMIN
 }

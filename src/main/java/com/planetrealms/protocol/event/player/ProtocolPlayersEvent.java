@@ -1,4 +1,4 @@
-package com.planetrealms.protocol;
+package com.planetrealms.protocol.event.player;
 
 import com.planetrealms.protocol.event.ProtocolEvent;
 import lombok.Getter;
