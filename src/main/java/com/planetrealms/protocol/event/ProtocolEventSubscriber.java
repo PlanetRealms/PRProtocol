@@ -1,7 +1,7 @@
 package com.planetrealms.protocol.event;
 
 import com.planetrealms.event.EventSubscriber;
-import com.planetrealms.protocol.DebugSourceImpl;
+import com.planetrealms.protocol.logging.DebugSourceImpl;
 import org.jetbrains.annotations.NotNull;
 
 import static com.planetrealms.protocol.PRProtocol.INSTANCE;

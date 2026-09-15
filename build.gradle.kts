@@ -19,9 +19,9 @@ java {
 
 dependencies {
     implementation("org.jetbrains:annotations:26.1.0")
-    implementation("com.planetrealms:PRCommons-shadow:0.1-SNAPSHOT")
-    implementation("com.planetrealms:PREvents:0.1-SNAPSHOT")
-    compileOnly("net.kyori:adventure-api:5.2.0")
+    api("com.planetrealms:PRCommons-all:0.1-SNAPSHOT")
+    api("com.planetrealms:PREvents:0.1-SNAPSHOT")
+    compileOnly("net.kyori:adventure-api:4.26.1")
     compileOnly("dev.jorel:commandapi-core:11.2.0")
 }
 
@@ -36,7 +36,7 @@ publishing {
             from(components["shadow"])
             groupId = group.toString()
             // Doing this to fix my local issue where IDE doesn't resolve it correctly in other projects
-            artifactId = rootProject.name + "-shadow"
+            artifactId = rootProject.name + "-all"
             version = version.toString()
         }
     }
@@ -47,7 +47,7 @@ tasks {
         enabled = false
     }
     shadowJar {
-        archiveClassifier.set("")
+        archiveClassifier.set("all")
     }
 
     build {
