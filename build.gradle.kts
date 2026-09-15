@@ -21,7 +21,7 @@ dependencies {
     implementation("org.jetbrains:annotations:26.1.0")
     api("com.planetrealms:PRCommons-all:0.1-SNAPSHOT")
     api("com.planetrealms:PREvents:0.1-SNAPSHOT")
-    compileOnly("net.kyori:adventure-api:5.2.0")
+    compileOnly("net.kyori:adventure-api:4.26.1")
     compileOnly("dev.jorel:commandapi-core:11.2.0")
 }
 

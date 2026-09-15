@@ -52,6 +52,7 @@ public enum DebugSourceImpl implements DebugSource {
     PLAYER_CHAT_PM_REPLY,
     PLAYER_TRADE,
     PLAYER_DEFERRED_MESSAGES,
+    PLAYER_FISHING,
 
     ABILITY,
     CUSTOM_ACTION,
