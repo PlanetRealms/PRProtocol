@@ -61,11 +61,11 @@ public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
     }
 
     public void postToUpstream(@NotNull ProtocolEvent event) {
-        this.postToServer(event, PRProtocol.PROXY_SEVER_ID);
+        this.postToServer(event, PRProtocol.PROXY_SERVER_ID);
     }
 
     public <R, G extends RabbitEvent & RPCEvent<R>> CompletableFuture<R> postToUpstreamAndWaitForResponse(@NotNull G event) {
-        return this.postToServerAndWaitForResponse(event, PRProtocol.PROXY_SEVER_ID);
+        return this.postToServerAndWaitForResponse(event, PRProtocol.PROXY_SERVER_ID);
     }
 
     private void handlePlanetEventDebug(@NotNull ProtocolEvent event, @NotNull String msg) {

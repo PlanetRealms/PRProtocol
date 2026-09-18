@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 @RequiredArgsConstructor
 public final class PRProtocol {
     public static PRProtocol INSTANCE;
-    public static final String PROXY_SEVER_ID = "proxy";
+    public static final String PROXY_SERVER_ID = "proxy";
 
     private final DebugLogger debugLogger;
     private final @NotNull String serverId;
