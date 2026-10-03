@@ -26,15 +26,4 @@ public record ProtocolAiChatUsageData(
         long totalLatencyMillis,
         int learnedFilterCount
 ) {
-
-    /**
-     * Returns the average latency of completed AI requests.
-     *
-     * @return average latency in milliseconds, or zero when no requests completed
-     */
-    public long averageLatencyMillis() {
-        return this.completedRequests == 0
-                ? 0
-                : this.totalLatencyMillis / this.completedRequests;
-    }
 }
