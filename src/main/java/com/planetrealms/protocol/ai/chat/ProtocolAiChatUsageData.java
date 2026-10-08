@@ -5,7 +5,7 @@ package com.planetrealms.protocol.ai.chat;
  *
  * @param aiRequests number of AI classification requests started
  * @param completedRequests number of successfully completed AI classification requests
- * @param localMatches number of messages handled by the learned local filter cache
+ * @param localMatches number of messages handled by the local filter matcher
  * @param aiViolations number of violations detected by the AI
  * @param apiErrors number of failed API requests or response parsing failures
  * @param inputTokens total input tokens reported by the API
