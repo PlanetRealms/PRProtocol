@@ -63,6 +63,7 @@ public enum DebugSourceImpl implements DebugSource {
 
     ABILITY,
     CUSTOM_ACTION,
+    CUSTOM_COMMAND,
     SOUNDS,
     COMMAND_ARGUMENTS,
     
