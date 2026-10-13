@@ -18,6 +18,7 @@ public enum DebugSourceImpl implements DebugSource {
     TEST,
     RABBITMQ,
     CONFIG,
+    TASK,
 
     SERVER_CONNECTION,
     BALANCED_SERVER_FINDER,
@@ -43,6 +44,7 @@ public enum DebugSourceImpl implements DebugSource {
     PLANET_INVITE,
     PLANET_TAG,
     PLANET_CROPS,
+    PLANET_BORDER,
 
     PLAYER_DATA,
     PLAYER_TP,
