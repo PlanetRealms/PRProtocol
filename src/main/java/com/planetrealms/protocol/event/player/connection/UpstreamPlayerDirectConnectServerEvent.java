@@ -10,8 +10,10 @@ import java.util.UUID;
 public class UpstreamPlayerDirectConnectServerEvent extends ProtocolPlayerEvent {
     private final @NotNull String serverName;
 
-    public UpstreamPlayerDirectConnectServerEvent(@NotNull UUID playerId,
-                                                  @NotNull String serverName) {
+    public UpstreamPlayerDirectConnectServerEvent(
+        @NotNull UUID playerId,
+        @NotNull String serverName
+    ) {
         super(playerId);
         this.serverName = serverName;
     }

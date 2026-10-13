@@ -24,9 +24,11 @@ public class AudienceDebugLogger extends DebugLogger {
     private @Nullable String unexpectedErrorMessage;
     private @Nullable PRSound unexpectedErrorSound;
 
-    public AudienceDebugLogger(@NotNull LogSink sink,
-                               @NotNull String pluginName,
-                               @NotNull Function<@NotNull UUID, @Nullable Audience> audienceSupplier) {
+    public AudienceDebugLogger(
+        @NotNull LogSink sink,
+        @NotNull String pluginName,
+        @NotNull Function<@NotNull UUID, @Nullable Audience> audienceSupplier
+    ) {
         super(sink, pluginName);
         this.audienceSupplier = audienceSupplier;
     }
@@ -82,7 +84,11 @@ public class AudienceDebugLogger extends DebugLogger {
         }
     }
 
-    public void error(@NotNull Collection<@NotNull DebugSource> sources, @Nullable Audience player, @NotNull String msg) {
+    public void error(
+        @NotNull Collection<@NotNull DebugSource> sources,
+        @Nullable Audience player,
+        @NotNull String msg
+    ) {
         super.error(sources, msg);
         if (player != null) {
             this.sendMsg(player);
@@ -92,8 +98,12 @@ public class AudienceDebugLogger extends DebugLogger {
 
     // ---------- error (DebugSource, String, Throwable) ----------
 
-
-    public void error(@NotNull DebugSource source, @Nullable UUID playerId, @NotNull String msg, @Nullable Throwable t) {
+    public void error(
+        @NotNull DebugSource source,
+        @Nullable UUID playerId,
+        @NotNull String msg,
+        @Nullable Throwable t
+    ) {
         super.error(source, msg, t);
         if (playerId != null) {
             final Audience player = this.audienceSupplier.apply(playerId);
@@ -104,7 +114,12 @@ public class AudienceDebugLogger extends DebugLogger {
         }
     }
 
-    public void error(@NotNull DebugSource source, @Nullable Audience player, @NotNull String msg, @Nullable Throwable t) {
+    public void error(
+        @NotNull DebugSource source,
+        @Nullable Audience player,
+        @NotNull String msg,
+        @Nullable Throwable t
+    ) {
         super.error(source, msg, t);
         if (player != null) {
             this.sendMsg(player);
@@ -114,7 +129,12 @@ public class AudienceDebugLogger extends DebugLogger {
 
     // ---------- error (Collection<DebugSource>, String, Throwable) ----------
 
-    public void error(@NotNull Collection<@NotNull DebugSource> sources, @Nullable UUID playerId, @NotNull String msg, @Nullable Throwable t) {
+    public void error(
+        @NotNull Collection<@NotNull DebugSource> sources,
+        @Nullable UUID playerId,
+        @NotNull String msg,
+        @Nullable Throwable t
+    ) {
         super.error(sources, msg, t);
         if (playerId != null) {
             final Audience audience = this.audienceSupplier.apply(playerId);
@@ -125,7 +145,12 @@ public class AudienceDebugLogger extends DebugLogger {
         }
     }
 
-    public void error(@NotNull Collection<@NotNull DebugSource> sources, @Nullable Audience audience, @NotNull String msg, @Nullable Throwable t) {
+    public void error(
+        @NotNull Collection<@NotNull DebugSource> sources,
+        @Nullable Audience audience,
+        @NotNull String msg,
+        @Nullable Throwable t
+    ) {
         super.error(sources, msg, t);
         if (audience != null) {
             this.sendMsg(audience);
@@ -138,8 +163,8 @@ public class AudienceDebugLogger extends DebugLogger {
     private void sendMsg(Audience sender) {
         if (unexpectedErrorMessage != null)
             sender.sendMessage(ColorUtils.color(
-                    this.unexpectedErrorMessage,
-                    Placeholder.parsed("timestamp", String.valueOf(System.currentTimeMillis()))
+                this.unexpectedErrorMessage,
+                Placeholder.parsed("timestamp", String.valueOf(System.currentTimeMillis()))
             ));
     }
 

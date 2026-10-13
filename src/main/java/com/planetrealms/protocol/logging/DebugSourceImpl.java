@@ -7,7 +7,8 @@ import lombok.RequiredArgsConstructor;
 /**
  * Enum representing various debug sources within the PRProxy plugin which might need to be logged or debugged.
  *
- * @implNote There should preferably be as much separation of concerns as possible, so each source should represent a distinct module or feature.
+ * @implNote There should preferably be as much separation of concerns as possible, so each source should represent a
+ * distinct module or feature.
  * Try to avoid combining multiple functionalities into a single sourc.
  */
 @RequiredArgsConstructor
@@ -20,15 +21,15 @@ public enum DebugSourceImpl implements DebugSource {
 
     SERVER_CONNECTION,
     BALANCED_SERVER_FINDER,
-    
+
     PROTOCOL_EVENTS,
     PLANET_EVENTS,
     REMOTE_EVENTS,
-    
+
     LEADERBOARDS,
     LOOT_DROP_EVENT,
     NETHER_METEOR,
-    
+
     TICK_BALANCED_TASKS,
 
     PLANET_INSTANCE,
@@ -58,10 +59,10 @@ public enum DebugSourceImpl implements DebugSource {
     CUSTOM_ACTION,
     SOUNDS,
     COMMAND_ARGUMENTS,
-    
+
     ITEM_SCANNER,
     ITEM_DB,
-    
+
     PET,
     PET_EGG,
     PET_SOCKET,

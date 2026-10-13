@@ -14,20 +14,18 @@ public interface ProtocolRPCEventSubscriber<E extends ProtocolRPCEvent<?>> exten
     @Override
     default @NotNull CompletableFuture<RPCResponse<?>> onEvent(@NotNull E e) {
         INSTANCE.getDebugLogger().debug(
-                DebugSourceImpl.PROTOCOL_EVENTS,
-                String.format("Received protocol request event: %s", e)
+            DebugSourceImpl.PROTOCOL_EVENTS,
+            String.format("Received protocol request event: %s", e)
         );
 
-        return this.onEventInternal(e)
-                .thenApply(response -> {
-                            INSTANCE.getDebugLogger().debug(
-                                    DebugSourceImpl.PROTOCOL_EVENTS,
-                                    String.format("Sending protocol event response: %s", response)
-                            );
+        return this.onEventInternal(e).thenApply(response -> {
+            INSTANCE.getDebugLogger().debug(
+                DebugSourceImpl.PROTOCOL_EVENTS,
+                String.format("Sending protocol event response: %s", response)
+            );
 
-                            return response;
-                        }
-                );
+            return response;
+        });
     }
 
     @NotNull CompletableFuture<RPCResponse<?>> onEventInternal(@NotNull E event);

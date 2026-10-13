@@ -22,10 +22,10 @@ import java.util.function.BiFunction;
  * @param <CommandSender> The command sender type for this platform
  */
 public abstract class AbstractUsageCommandTree<
-        Impl extends AbstractUsageCommandTree<Impl, Argument, CommandSender>,
-        Argument extends AbstractArgument<?, ?, Argument, CommandSender>,
-        CommandSender
-        > extends AbstractCommandTree<Impl, Argument, CommandSender> {
+    Impl extends AbstractUsageCommandTree<Impl, Argument, CommandSender>,
+    Argument extends AbstractArgument<?, ?, Argument, CommandSender>,
+    CommandSender
+    > extends AbstractCommandTree<Impl, Argument, CommandSender> {
 
     private final List<AbstractArgumentTree<?, Argument, CommandSender>[]> treeNodes = new ArrayList<>();
 
@@ -61,8 +61,8 @@ public abstract class AbstractUsageCommandTree<
      * @param handler  the handler function
      */
     protected abstract void setArgumentHelpExecutor(
-            Argument argument,
-            BiFunction<CommandSender, CommandArguments, Integer> handler
+        Argument argument,
+        BiFunction<CommandSender, CommandArguments, Integer> handler
     );
 
     /**
@@ -121,9 +121,9 @@ public abstract class AbstractUsageCommandTree<
     private void setHelpExecutor(AbstractArgumentTree<?, Argument, CommandSender>... trees) {
         for (final AbstractArgumentTree<?, Argument, CommandSender> tree : trees) {
             final AbstractArgument<?, ?, Argument, CommandSender>[] cmdArgs = Arrays.stream(trees)
-                    .filter(t -> t instanceof AbstractArgument)
-                    .map(t -> (AbstractArgument<?, ?, Argument, CommandSender>) t)
-                    .toArray(AbstractArgument[]::new);
+                .filter(t -> t instanceof AbstractArgument)
+                .map(t -> (AbstractArgument<?, ?, Argument, CommandSender>) t)
+                .toArray(AbstractArgument[]::new);
 
             if (tree instanceof AbstractArgument<?, ?, ?, ?> arg && !arg.getExecutor().hasAnyExecutors()) {
                 int currentArgIndex = -1;
@@ -136,7 +136,8 @@ public abstract class AbstractUsageCommandTree<
 
                 boolean shouldSkipHelp = false;
                 for (AbstractArgumentTree<?, Argument, CommandSender>[] treeNode : treeNodes) {
-                    if (treeNode == trees) continue;
+                    if (treeNode == trees)
+                        continue;
 
                     if (treeNode.length > currentArgIndex) {
                         boolean pathMatches = true;
@@ -151,7 +152,8 @@ public abstract class AbstractUsageCommandTree<
 
                         if (pathMatches) {
                             if (treeNode[currentArgIndex] instanceof AbstractArgument<?, ?, ?, ?> nodeArg
-                                    && nodeArg.getExecutor().hasAnyExecutors()) {
+                                && nodeArg.getExecutor().hasAnyExecutors()
+                            ) {
                                 shouldSkipHelp = true;
                                 break;
                             }
@@ -163,7 +165,8 @@ public abstract class AbstractUsageCommandTree<
                     final Argument finalArg = (Argument) arg;
 
                     this.setArgumentHelpExecutor(finalArg, (sender, args) ->
-                            this.sendHelpUsage(sender, args, finalArg, cmdArgs));
+                        this.sendHelpUsage(sender, args, finalArg, cmdArgs)
+                    );
                 }
             }
         }
@@ -174,36 +177,40 @@ public abstract class AbstractUsageCommandTree<
      */
     @SafeVarargs
     private int sendHelpUsage(
-            CommandSender sender,
-            CommandArguments args,
-            @Nullable Argument arg,
-            AbstractArgument<?, ?, Argument, CommandSender>... cmdArgs
+        CommandSender sender,
+        CommandArguments args,
+        @Nullable Argument arg,
+        AbstractArgument<?, ?, Argument, CommandSender>... cmdArgs
     ) {
         final List<AbstractArgument<?, ?, Argument, CommandSender>> usedArgs = new ArrayList<>();
         for (AbstractArgument<?, ?, Argument, CommandSender> cmdArg : cmdArgs) {
             usedArgs.add(cmdArg);
-            if (cmdArg.equals(arg)) break;
+            if (cmdArg.equals(arg))
+                break;
         }
 
         final List<AbstractArgumentTree<?, Argument, CommandSender>[]> matchingTrees = treeNodes.stream()
-                .filter(treeSet -> {
-                    if (treeSet.length < usedArgs.size()) return false;
+            .filter(
+                treeSet -> {
+                    if (treeSet.length < usedArgs.size())
+                        return false;
                     for (int i = 0; i < usedArgs.size(); i++) {
                         final AbstractArgumentTree<?, ?, ?> t = treeSet[i];
                         final String usedHelpString = this.getUsageString(usedArgs.get(i));
                         final String treeHelpString = this.getUsageString((AbstractArgument<?, ?, ?, ?>) t);
-                        if (!usedHelpString.equals(treeHelpString)) return false;
+                        if (!usedHelpString.equals(treeHelpString))
+                            return false;
                     }
                     return true;
                 })
-                .toList();
+            .toList();
 
         final StringBuilder usageString = new StringBuilder(this.getName());
 
         if (!matchingTrees.isEmpty()) {
             final AbstractArgumentTree<?, Argument, CommandSender>[] longestTree = matchingTrees.stream()
-                    .max(Comparator.comparingInt(arr -> arr.length))
-                    .orElse(matchingTrees.getFirst());
+                .max(Comparator.comparingInt(arr -> arr.length))
+                .orElse(matchingTrees.getFirst());
 
             if (matchingTrees.size() > 1) {
                 int divergeIndex = usedArgs.size();
@@ -211,8 +218,10 @@ public abstract class AbstractUsageCommandTree<
                     final String first = this.getUsageString((AbstractArgument<?, ?, ?, ?>) longestTree[i]);
                     final int finalI = i;
                     final boolean allSame = matchingTrees.stream()
-                            .filter(arr -> arr.length > finalI)
-                            .allMatch(arr -> this.getUsageString((AbstractArgument<?, ?, ?, ?>) arr[finalI]).equals(first));
+                        .filter(arr -> arr.length > finalI)
+                        .allMatch(
+                            arr -> this.getUsageString((AbstractArgument<?, ?, ?, ?>) arr[finalI]).equals(first)
+                        );
 
                     if (!allSame || matchingTrees.stream().anyMatch(arr -> arr.length <= finalI)) {
                         divergeIndex = i;
@@ -226,21 +235,28 @@ public abstract class AbstractUsageCommandTree<
                 if (divergeIndex < longestTree.length) {
                     int finalDivergeIndex = divergeIndex;
                     final List<String> options = matchingTrees.stream()
-                            .filter(arr -> arr.length > finalDivergeIndex)
-                            .map(arr -> this.getUsageString((AbstractArgument<?, ?, ?, ?>) arr[finalDivergeIndex]))
-                            .distinct()
-                            .toList();
+                        .filter(arr -> arr.length > finalDivergeIndex)
+                        .map(
+                            arr -> this.getUsageString(
+                                (AbstractArgument<?, ?, ?, ?>) arr[finalDivergeIndex]
+                            )
+                        )
+                        .distinct()
+                        .toList();
 
                     if (options.size() > 1) {
                         usageString.append(" (").append(String.join(")(", options)).append(")");
                     } else if (!options.isEmpty()) {
                         for (int i = divergeIndex; i < longestTree.length; i++) {
-                            usageString.append(" ").append(this.getUsageString((AbstractArgument<?, ?, ?, ?>) longestTree[i]));
+                            usageString.append(" ").append(
+                                this.getUsageString((AbstractArgument<?, ?, ?, ?>) longestTree[i])
+                            );
                         }
                     }
                 }
-            } else for (AbstractArgumentTree<?, Argument, CommandSender> argumentTree : longestTree)
-                usageString.append(" ").append(this.getUsageString((AbstractArgument<?, ?, ?, ?>) argumentTree));
+            } else
+                for (AbstractArgumentTree<?, Argument, CommandSender> argumentTree : longestTree)
+                    usageString.append(" ").append(this.getUsageString((AbstractArgument<?, ?, ?, ?>) argumentTree));
         }
 
         this.sendUsageMessage(sender, usageString.toString());

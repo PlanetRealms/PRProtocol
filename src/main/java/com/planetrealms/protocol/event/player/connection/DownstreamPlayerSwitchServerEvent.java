@@ -11,9 +11,11 @@ public class DownstreamPlayerSwitchServerEvent extends ProtocolPlayerEvent {
     private final @NotNull String previousServer;
     private final @NotNull String targetServer;
 
-    public DownstreamPlayerSwitchServerEvent(@NotNull UUID playerId,
-                                             @NotNull String previousServer,
-                                             @NotNull String targetServer) {
+    public DownstreamPlayerSwitchServerEvent(
+        @NotNull UUID playerId,
+        @NotNull String previousServer,
+        @NotNull String targetServer
+    ) {
         super(playerId);
         this.previousServer = previousServer;
         this.targetServer = targetServer;
