@@ -1,16 +1,19 @@
 pluginManagement {
     repositories {
-        mavenLocal()
-        gradlePluginPortal()
-
         maven {
+            name = "PlanetRealmsPackages"
             url = uri("https://maven.pkg.github.com/PlanetRealms/PRJavaConventions")
-
             credentials {
-                username = providers.gradleProperty("gpr.user").orNull
-                password = providers.gradleProperty("gpr.key").orNull
+                username = providers.gradleProperty("gpr.user")
+                    .orElse(providers.environmentVariable("GITHUB_ACTOR"))
+                    .orNull
+                password = providers.gradleProperty("gpr.key")
+                    .orElse(providers.environmentVariable("GITHUB_TOKEN"))
+                    .orNull
             }
         }
+        gradlePluginPortal()
+        mavenCentral()
     }
 }
 
