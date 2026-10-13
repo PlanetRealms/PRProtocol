@@ -19,7 +19,9 @@ import com.planetrealms.reflections.util.ClasspathHelper;
 import com.planetrealms.reflections.util.ConfigurationBuilder;
 
 import java.lang.reflect.Modifier;
-import java.util.*;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 
