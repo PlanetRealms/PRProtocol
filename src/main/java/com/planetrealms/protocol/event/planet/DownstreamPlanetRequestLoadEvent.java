@@ -4,9 +4,9 @@ import com.planetrealms.protocol.event.ProtocolRPCEvent;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
 import java.lang.reflect.Type;
 import java.util.UUID;
+import javax.annotation.Nullable;
 
 /**
  * Called from proxy to backend when a planet needs to be loaded.

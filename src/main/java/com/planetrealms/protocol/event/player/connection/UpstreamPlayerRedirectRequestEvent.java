@@ -13,9 +13,11 @@ public class UpstreamPlayerRedirectRequestEvent extends ProtocolPlayerRPCEvent<S
     private final @NotNull ProtocolServerType serverRedirectType;
     private final boolean sendToServer;
 
-    public UpstreamPlayerRedirectRequestEvent(@NotNull UUID playerId,
-                                              @NotNull ProtocolServerType serverRedirectType,
-                                              boolean sendToServer) {
+    public UpstreamPlayerRedirectRequestEvent(
+        @NotNull UUID playerId,
+        @NotNull ProtocolServerType serverRedirectType,
+        boolean sendToServer
+    ) {
         super(playerId);
         this.serverRedirectType = serverRedirectType;
         this.sendToServer = sendToServer;

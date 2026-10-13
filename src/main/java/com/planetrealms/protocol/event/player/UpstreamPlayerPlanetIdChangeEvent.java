@@ -11,8 +11,10 @@ import java.util.UUID;
 public class UpstreamPlayerPlanetIdChangeEvent extends ProtocolPlayerEvent {
     private final @Nullable UUID newPlanetId;
 
-    public UpstreamPlayerPlanetIdChangeEvent(@NotNull UUID playerId,
-                                             @Nullable UUID newPlanetId) {
+    public UpstreamPlayerPlanetIdChangeEvent(
+        @NotNull UUID playerId,
+        @Nullable UUID newPlanetId
+    ) {
         super(playerId);
         this.newPlanetId = newPlanetId;
     }

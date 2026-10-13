@@ -12,17 +12,20 @@ import java.util.Map;
 
 public class PRSounds extends SavingDataMapManager<String, PRSound> {
 
-    public PRSounds(@NotNull FileLoader fileLoader,
-                     @NotNull File soundFile,
-                     @NotNull DataSavingManager dataSavingManager,
-                     @NotNull Gson gson) {
+    public PRSounds(
+        @NotNull FileLoader fileLoader,
+        @NotNull File soundFile,
+        @NotNull DataSavingManager dataSavingManager,
+        @NotNull Gson gson
+    ) {
         super(
-                fileLoader,
-                dataSavingManager,
-                gson,
-                soundFile,
-                new TypeToken<Map<String, PRSound>>() {}.getType(),
-                true
+            fileLoader,
+            dataSavingManager,
+            gson,
+            soundFile,
+            new TypeToken<Map<String, PRSound>>() {
+            }.getType(),
+            true
         );
     }
 
