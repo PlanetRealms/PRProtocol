@@ -45,6 +45,7 @@ public enum DebugSourceImpl implements DebugSource {
     PLANET_TAG,
     PLANET_CROPS,
     PLANET_BORDER,
+    PLANET_REGIONS,
 
     PLAYER_DATA,
     PLAYER_TP,
