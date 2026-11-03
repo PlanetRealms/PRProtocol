@@ -1,6 +1,7 @@
 package com.planetrealms.protocol.event.trade;
 
 import com.planetrealms.protocol.event.ProtocolEvent;
+import com.planetrealms.protocol.trade.ProtocolTradeSnapshot;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
@@ -18,4 +19,5 @@ import java.util.UUID;
 public class DownstreamPlayerTradeSuccessEvent extends ProtocolEvent {
     private final @NotNull UUID tradeId;
     private final @NotNull UUID playerId;
+    private final @NotNull ProtocolTradeSnapshot snapshot;
 }
