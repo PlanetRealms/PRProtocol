@@ -2,7 +2,7 @@ package com.planetrealms.protocol.server;
 
 import com.planetrealms.protocol.auction.ProtocolAuctionHistoryItem;
 import com.planetrealms.protocol.auction.ProtocolAuctionItem;
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.List;
 
@@ -10,9 +10,10 @@ import java.util.List;
  * Shared startup snapshot container. Additional server-wide data can be appended here
  * without introducing a separate startup request for each feature.
  */
+@NotNullByDefault
 public record ServerStartupData(
         boolean accepted,
-        @NotNull List<ProtocolAuctionItem> auctionItems,
-        @NotNull List<ProtocolAuctionHistoryItem> auctionHistory
+        List<ProtocolAuctionItem> auctionItems,
+        List<ProtocolAuctionHistoryItem> auctionHistory
 ) {
 }

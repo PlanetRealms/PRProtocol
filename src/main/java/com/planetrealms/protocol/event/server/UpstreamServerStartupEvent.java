@@ -5,7 +5,7 @@ import com.planetrealms.protocol.server.ProtocolServerData;
 import com.planetrealms.protocol.server.ServerStartupData;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
 
 import java.lang.reflect.Type;
 
@@ -14,11 +14,12 @@ import java.lang.reflect.Type;
  */
 @RequiredArgsConstructor
 @Getter
+@NotNullByDefault
 public class UpstreamServerStartupEvent extends ProtocolRPCEvent<ServerStartupData> {
-    private final @NotNull ProtocolServerData serverData;
+    private final ProtocolServerData serverData;
 
     @Override
-    public @NotNull Type getResponseType() {
+    public Type getResponseType() {
         return ServerStartupData.class;
     }
 }

@@ -1,15 +1,16 @@
 package com.planetrealms.protocol.auction;
 
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.UUID;
 
+@NotNullByDefault
 public record ProtocolAuctionHistoryItem(
-        @NotNull UUID auctionId,
-        @NotNull UUID sellerId,
-        @NotNull UUID buyerId,
+        UUID auctionId,
+        UUID sellerId,
+        UUID buyerId,
         long price,
-        @NotNull String itemNbt,
+        String itemNbt,
         long soldTimestamp
 ) {
 }
