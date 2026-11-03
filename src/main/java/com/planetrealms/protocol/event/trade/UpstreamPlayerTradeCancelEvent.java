@@ -15,6 +15,7 @@ import java.util.UUID;
 @Getter
 public class UpstreamPlayerTradeCancelEvent extends ProtocolRPCEvent<Boolean> {
     private final @NotNull UUID tradeId;
+    private final @NotNull UUID playerId;
 
     @Override
     public @NotNull Type getResponseType() {
