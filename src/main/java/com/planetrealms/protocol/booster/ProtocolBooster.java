@@ -1,6 +1,7 @@
 package com.planetrealms.protocol.booster;
 
 import com.planetrealms.morphia.annotations.Entity;
+import com.planetrealms.morphia.annotations.Id;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,6 +19,7 @@ import java.util.UUID;
 @Entity(value = "boosters", useDiscriminator = false)
 @NotNullByDefault
 public class ProtocolBooster {
+    @Id
     private UUID uuid;
     private BoosterType type;
     private float multiplier;
