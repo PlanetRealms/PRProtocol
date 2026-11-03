@@ -74,6 +74,7 @@ public enum DebugSourceImpl implements DebugSource {
     ITEM_SCANNER,
     ITEM_DB,
     AUCTION_HOUSE,
+    BOOSTER,
 
     PET,
     PET_EGG,

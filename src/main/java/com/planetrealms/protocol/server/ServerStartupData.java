@@ -2,6 +2,7 @@ package com.planetrealms.protocol.server;
 
 import com.planetrealms.protocol.auction.ProtocolAuctionHistoryItem;
 import com.planetrealms.protocol.auction.ProtocolAuctionItem;
+import com.planetrealms.protocol.booster.ProtocolBooster;
 import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.List;
@@ -14,6 +15,7 @@ import java.util.List;
 public record ServerStartupData(
         boolean accepted,
         List<ProtocolAuctionItem> auctionItems,
-        List<ProtocolAuctionHistoryItem> auctionHistory
+        List<ProtocolAuctionHistoryItem> auctionHistory,
+        List<ProtocolBooster> globalBoosters
 ) {
 }
