@@ -1,16 +1,30 @@
 package com.planetrealms.protocol.booster;
 
+import com.planetrealms.morphia.annotations.Entity;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.UUID;
 
-/** Global booster payload. Type is the name of the backend BoosterType enum. */
+/**
+ * Booster shared by backend, proxy and persisted player/planet documents.
+ * Retains the legacy field names and no-arg constructor for Morphia.
+ */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity(value = "boosters", useDiscriminator = false)
 @NotNullByDefault
-public record ProtocolBooster(
-        UUID uuid,
-        String type,
-        float multiplier,
-        long startTime,
-        long expireTime
-) {
+public class ProtocolBooster {
+    private UUID uuid;
+    private BoosterType type;
+    private float multiplier;
+    private long startTime;
+    private long expireTime;
+
+    public boolean isPermanent() {
+        return this.expireTime == -1L;
+    }
 }
