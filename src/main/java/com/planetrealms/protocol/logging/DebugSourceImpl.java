@@ -23,9 +23,10 @@ public enum DebugSourceImpl implements DebugSource {
     SERVER_CONNECTION,
     BALANCED_SERVER_FINDER,
 
-    PROTOCOL_EVENTS,
-    PLANET_EVENTS,
     REMOTE_EVENTS,
+    FORWARD_EVENTS,
+    BACKEND_BOUND_EVENTS,
+    PROXY_BOUND_EVENTS,
 
     LEADERBOARDS,
     LOOT_DROP_EVENT,
@@ -73,6 +74,8 @@ public enum DebugSourceImpl implements DebugSource {
 
     ITEM_SCANNER,
     ITEM_DB,
+    AUCTION_HOUSE,
+    BOOSTER,
 
     PET,
     PET_EGG,

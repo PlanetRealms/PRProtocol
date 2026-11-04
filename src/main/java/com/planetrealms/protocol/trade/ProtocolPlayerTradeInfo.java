@@ -1,12 +1,13 @@
 package com.planetrealms.protocol.trade;
 
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.UUID;
 
+@NotNullByDefault
 public record ProtocolPlayerTradeInfo(
-    @NotNull UUID playerId,
-    @NotNull String playerName,
-    @NotNull String playerServer
+    UUID playerId,
+    String playerName,
+    String playerServer
 ) {
 }
