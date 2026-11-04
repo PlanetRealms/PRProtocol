@@ -13,7 +13,7 @@ import com.planetrealms.reflections.util.ClasspathHelper;
 import com.planetrealms.reflections.util.ConfigurationBuilder;
 import dev.jorel.commandapi.ExecutableCommand;
 import lombok.experimental.UtilityClass;
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
 
 import java.lang.reflect.Modifier;
 import java.util.HashSet;
@@ -21,45 +21,48 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/** Annotation scanning is retained only for local listeners, commands and JSON adapters.
- * Remote notification and request handlers use the typed communicator registration methods. */
+/**
+ * Annotation scanning is retained only for local listeners, commands and JSON adapters.
+ * Remote notification and request handlers use the typed communicator registration methods.
+ */
 @UtilityClass
+@NotNullByDefault
 public class PRAnnotationsReflection {
 
-    public static <C> @NotNull Map<@NotNull Class<? extends C>, @NotNull C> registerConfigs(
-            @NotNull ClassLoader classLoader,
-            @NotNull Class<C> configClazz,
-            @NotNull String packageName
+    public static <C> Map<Class<? extends C>, C> registerConfigs(
+        ClassLoader classLoader,
+        Class<C> configClazz,
+        String packageName
     ) {
         final Reflections reflections = new Reflections(
-                new ConfigurationBuilder()
-                        .setUrls(ClasspathHelper.forPackage(packageName, classLoader))
-                        .setClassLoaders(new ClassLoader[]{classLoader})
-                        .setScanners(Scanners.SubTypes)
+            new ConfigurationBuilder()
+                .setUrls(ClasspathHelper.forPackage(packageName, classLoader))
+                .setClassLoaders(new ClassLoader[]{classLoader})
+                .setScanners(Scanners.SubTypes)
         );
 
         return reflections.getSubTypesOf(configClazz).stream()
-                .filter(clazz -> !clazz.isInterface() && !Modifier.isAbstract(clazz.getModifiers()) || !clazz.isRecord())
-                .map(clazz -> InitializeStatic.initializeAll(clazz).stream()
-                        .filter(instance -> configClazz.isAssignableFrom(instance.getClass()))
-                        .map(instance -> (C) instance)
-                        .collect(Collectors.toMap(
-                                instance -> (Class<? extends C>) instance.getClass(),
-                                instance -> instance
-                        )))
-                .flatMap(map -> map.entrySet().stream())
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+            .filter(clazz -> !clazz.isInterface() && !Modifier.isAbstract(clazz.getModifiers()) || !clazz.isRecord())
+            .map(clazz -> InitializeStatic.initializeAll(clazz).stream()
+                .filter(instance -> configClazz.isAssignableFrom(instance.getClass()))
+                .map(instance -> (C) instance)
+                .collect(Collectors.toMap(
+                    instance -> (Class<? extends C>) instance.getClass(),
+                    instance -> instance
+                )))
+            .flatMap(map -> map.entrySet().stream())
+            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 
-    public static @NotNull Set<@NotNull ExecutableCommand<?, ?>> registerCommands(
-            @NotNull ClassLoader classLoader,
-            @NotNull String packageName
+    public static Set<ExecutableCommand<?, ?>> registerCommands(
+        ClassLoader classLoader,
+        String packageName
     ) {
         final Reflections reflections = new Reflections(
-                new ConfigurationBuilder()
-                        .setUrls(ClasspathHelper.forPackage(packageName, classLoader))
-                        .setClassLoaders(new ClassLoader[]{classLoader})
-                        .setScanners(Scanners.TypesAnnotated)
+            new ConfigurationBuilder()
+                .setUrls(ClasspathHelper.forPackage(packageName, classLoader))
+                .setClassLoaders(new ClassLoader[]{classLoader})
+                .setScanners(Scanners.TypesAnnotated)
         );
         final Set<Class<?>> commandClasses = reflections.getTypesAnnotatedWith(PRCommand.class);
         final Set<ExecutableCommand<?, ?>> registeredCommands = new HashSet<>();
@@ -80,15 +83,15 @@ public class PRAnnotationsReflection {
     }
 
     public static void registerGsonAdapters(
-            @NotNull ClassLoader classLoader,
-            @NotNull String packageName,
-            @NotNull GsonBuilder builder
+        ClassLoader classLoader,
+        String packageName,
+        GsonBuilder builder
     ) {
         final Reflections reflections = new Reflections(
-                new ConfigurationBuilder()
-                        .setUrls(ClasspathHelper.forPackage(packageName, classLoader))
-                        .setClassLoaders(new ClassLoader[]{classLoader})
-                        .setScanners(Scanners.TypesAnnotated)
+            new ConfigurationBuilder()
+                .setUrls(ClasspathHelper.forPackage(packageName, classLoader))
+                .setClassLoaders(new ClassLoader[]{classLoader})
+                .setScanners(Scanners.TypesAnnotated)
         );
         final Set<Class<?>> adapterClasses = reflections.getTypesAnnotatedWith(PRJsonAdapter.class);
 
@@ -108,13 +111,15 @@ public class PRAnnotationsReflection {
         }
     }
 
-    /** Automatic registration is deliberately limited to local Bukkit/Velocity listeners. */
-    public static void registerAllListeners(@NotNull PRProtocolPlatform plugin, @NotNull String packageName) {
+    /**
+     * Automatic registration is deliberately limited to local Bukkit/Velocity listeners.
+     */
+    public static void registerListeners(PRProtocolPlatform plugin, String packageName) {
         final Reflections reflections = new Reflections(
-                new ConfigurationBuilder()
-                        .setUrls(ClasspathHelper.forPackage(packageName, plugin.getClass().getClassLoader()))
-                        .setClassLoaders(new ClassLoader[]{plugin.getClass().getClassLoader()})
-                        .setScanners(Scanners.TypesAnnotated)
+            new ConfigurationBuilder()
+                .setUrls(ClasspathHelper.forPackage(packageName, plugin.getClass().getClassLoader()))
+                .setClassLoaders(new ClassLoader[]{plugin.getClass().getClassLoader()})
+                .setScanners(Scanners.TypesAnnotated)
         );
 
         for (Class<?> clazz : reflections.getTypesAnnotatedWith(PRListener.class)) {
