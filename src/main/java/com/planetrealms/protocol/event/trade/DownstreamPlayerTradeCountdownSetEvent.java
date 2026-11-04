@@ -1,6 +1,6 @@
 package com.planetrealms.protocol.event.trade;
 
-import com.planetrealms.protocol.event.ProtocolEvent;
+import com.planetrealms.protocol.event.BackendBoundEvent;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
@@ -14,7 +14,7 @@ import java.util.UUID;
  */
 @RequiredArgsConstructor
 @Getter
-public class DownstreamPlayerTradeCountdownSetEvent extends ProtocolEvent {
+public class DownstreamPlayerTradeCountdownSetEvent extends BackendBoundEvent {
     private final @NotNull UUID tradeId;
     private final int countdown;
 }

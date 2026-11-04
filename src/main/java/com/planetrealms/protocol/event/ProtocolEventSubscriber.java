@@ -1,28 +1,27 @@
 package com.planetrealms.protocol.event;
 
 import com.planetrealms.event.EventSubscriber;
+import com.planetrealms.event.impl.rabbitmq.RabbitEvent;
 import com.planetrealms.protocol.logging.DebugSourceImpl;
-import org.jetbrains.annotations.NotNull;
+import lombok.RequiredArgsConstructor;
+import org.jetbrains.annotations.NotNullByDefault;
 
 import static com.planetrealms.protocol.PRProtocol.INSTANCE;
 
-public interface ProtocolEventSubscriber<E extends ProtocolEvent> extends EventSubscriber<E, Void> {
+@NotNullByDefault
+@RequiredArgsConstructor
+public abstract class ProtocolEventSubscriber<E extends RabbitEvent> implements EventSubscriber<E, Void> {
+    private final DebugSourceImpl debugSource;
 
     @Override
-    default Void onEvent(@NotNull E e) {
+    public final Void onEvent(E event) {
         INSTANCE.getDebugLogger().debug(
-            DebugSourceImpl.PROTOCOL_EVENTS,
-            String.format("Received protocol event: %s", e)
+            debugSource,
+            String.format("Received event: %s", event)
         );
-        this.handlePlanetEventDebug(e, "Received of planet event: %s".formatted(e));
-        this.onEventInternal(e);
+        this.onEventInternal(event);
         return null;
     }
 
-    void onEventInternal(@NotNull E event);
-
-    private void handlePlanetEventDebug(@NotNull E event, @NotNull String msg) {
-        if (event.getClass().getSimpleName().toLowerCase().contains("planet"))
-            INSTANCE.getDebugLogger().debug(DebugSourceImpl.PLANET_EVENTS, msg);
-    }
+    protected abstract void onEventInternal(E event);
 }

@@ -1,7 +1,7 @@
 package com.planetrealms.protocol.event.server;
 
-import com.planetrealms.protocol.event.ProtocolEvent;
+import com.planetrealms.protocol.event.BackendBoundEvent;
 
-public class UpstreamServerPingResponseEvent extends ProtocolEvent {
+public class UpstreamServerPingResponseEvent extends BackendBoundEvent {
 
 }

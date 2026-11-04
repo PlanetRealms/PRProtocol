@@ -1,6 +1,6 @@
 package com.planetrealms.protocol.event.player;
 
-import com.planetrealms.protocol.event.ProtocolEvent;
+import com.planetrealms.protocol.event.BackendBoundEvent;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
@@ -10,6 +10,6 @@ import net.kyori.adventure.text.Component;
  */
 @RequiredArgsConstructor
 @Getter
-public class UpstreamPlayerBroadcastEvent extends ProtocolEvent {
+public class UpstreamPlayerBroadcastEvent extends BackendBoundEvent {
     private final Component message;
 }

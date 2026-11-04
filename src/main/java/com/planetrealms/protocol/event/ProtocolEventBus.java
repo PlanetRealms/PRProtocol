@@ -10,75 +10,142 @@ import com.planetrealms.event.registry.EventRegistry;
 import com.planetrealms.protocol.PRProtocol;
 import com.planetrealms.protocol.logging.DebugSourceImpl;
 import com.rabbitmq.client.Channel;
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.concurrent.CompletableFuture;
 
 import static com.planetrealms.protocol.PRProtocol.INSTANCE;
 
-public class ProtocolEventBus extends RabbitEventBus<ProtocolEvent> {
+@NotNullByDefault
+public abstract class ProtocolEventBus extends RabbitEventBus<PREvent> {
     private final DebugLogger debugLogger = INSTANCE.getDebugLogger();
 
     public ProtocolEventBus(
-        @NotNull String exchangeName,
-        @NotNull Gson gson,
-        @NotNull Channel channel,
-        @NotNull String instanceId,
-        @NotNull EventBus<? super ProtocolEvent> eventBus,
-        @NotNull EventRegistry<? super ProtocolEvent> eventRegistry
+        String exchangeName,
+        Gson gson,
+        Channel channel,
+        String instanceId,
+        EventBus<? super PREvent> eventBus,
+        EventRegistry<? super PREvent> eventRegistry
     ) {
         super(exchangeName, gson, channel, instanceId, eventBus, eventRegistry);
     }
 
+    public abstract DebugSourceImpl getDebugSource(PREvent event);
+
     @Override
-    public void post(@NotNull ProtocolEvent event) {
-        final String className = event.getClass().getSimpleName();
+    public void post(PREvent event) {
+        final String eventId = getEventId(event);
         debugLogger.debug(
-            DebugSourceImpl.PROTOCOL_EVENTS,
-            "Posting event: %s".formatted(className)
+            this.getDebugSource(event),
+            "Posting event: %s".formatted(eventId)
         );
-        this.handlePlanetEventDebug(event, "Posting of planet event: %s".formatted(event));
         super.post(event);
     }
 
     @Override
-    public void postToServer(@NotNull ProtocolEvent event, @NotNull String targetInstance) {
-        final String className = event.getClass().getSimpleName();
+    public void postToServer(PREvent event, String targetInstance) {
+        final String eventId = getEventId(event);
         debugLogger.debug(
-            DebugSourceImpl.PROTOCOL_EVENTS,
-            "Posting event to server: %s -> %s".formatted(className, targetInstance)
-        );
-        this.handlePlanetEventDebug(event,
-            "Posting of planet event to server: %s -> %s".formatted(event, targetInstance)
+            this.getDebugSource(event),
+            "Posting event to server: %s -> %s".formatted(eventId, targetInstance)
         );
         super.postToServer(event, targetInstance);
     }
 
     @Override
     public <R, G extends RabbitEvent & RPCEvent<R>> CompletableFuture<R> postToServerAndWaitForResponse(
-        @NotNull G event,
-        @NotNull String targetInstance
+        G event,
+        String targetInstance
     ) {
-        final String className = event.getClass().getSimpleName();
+        final String eventId = getEventId(event);
         debugLogger.debug(
-            DebugSourceImpl.PROTOCOL_EVENTS,
-            "Posting request event to server: %s -> %s".formatted(className, targetInstance)
+            this.getDebugSource(event),
+            "Posting request event to server: %s -> %s".formatted(eventId, targetInstance)
         );
-        return super.postToServerAndWaitForResponse(event, targetInstance);
+        final long startTime = System.nanoTime();
+        return super.postToServerAndWaitForResponse(event, targetInstance)
+            .thenApply(response -> {
+                debugLogger.debug(
+                    this.getDebugSource(event),
+                    "Received response in %sms for request event from server: %s <- %s".formatted(
+                        (System.nanoTime() - startTime) / 1_000_000.0,
+                        eventId,
+                        targetInstance
+                    )
+                );
+                return response;
+            });
     }
 
-    public void postToUpstream(@NotNull ProtocolEvent event) {
-        this.postToServer(event, PRProtocol.PROXY_SERVER_ID);
+    @Override
+    public <R, G extends RabbitEvent & RPCEvent<R>> CompletableFuture<R> postToServerAndWaitForResponse(G event, String targetInstance, int timeoutMillis) {
+        final String eventId = getEventId(event);
+        debugLogger.debug(
+            this.getDebugSource(event),
+            "Posting request event to server: %s -> %s (timeout: %d ms)".formatted(eventId, targetInstance, timeoutMillis)
+        );
+
+        final long startTime = System.nanoTime();
+        return super.postToServerAndWaitForResponse(event, targetInstance, timeoutMillis)
+            .thenApply(response -> {
+                debugLogger.debug(
+                    this.getDebugSource(event),
+                    "Received response in %sms for request event from server: %s <- %s".formatted(
+                        (System.nanoTime() - startTime) / 1_000_000.0,
+                        eventId,
+                        targetInstance
+                    )
+                );
+                return response;
+            });
     }
 
-    public <R, G extends RabbitEvent & RPCEvent<R>> CompletableFuture<R> postToUpstreamAndWaitForResponse(
-        @NotNull G event
+    @Override
+    public void postToGroup(PREvent event, String groupName) {
+        final String eventId = getEventId(event);
+        debugLogger.debug(
+            this.getDebugSource(event),
+            "Posting event to group: %s -> %s".formatted(eventId, groupName)
+        );
+        super.postToGroup(event, groupName);
+    }
+
+    public void postToUpstream(PREvent event) {
+        final String eventId = getEventId(event);
+        debugLogger.debug(
+            this.getDebugSource(event),
+            "Posting event to upstream: %s -> %s".formatted(eventId, PRProtocol.PROXY_SERVER_ID)
+        );
+
+        super.postToServer(event, PRProtocol.PROXY_SERVER_ID);
+    }
+
+    public <R, G extends PREvent & RPCEvent<R>> CompletableFuture<R> postToUpstreamAndWaitForResponse(
+        G event
     ) {
-        return this.postToServerAndWaitForResponse(event, PRProtocol.PROXY_SERVER_ID);
+        final String eventId = getEventId(event);
+        debugLogger.debug(
+            this.getDebugSource(event),
+            "Posting request event to upstream: %s -> %s".formatted(eventId, PRProtocol.PROXY_SERVER_ID)
+        );
+
+        final long startTime = System.nanoTime();
+        return super.postToServerAndWaitForResponse(event, PRProtocol.PROXY_SERVER_ID)
+            .thenApply(response -> {
+                debugLogger.debug(
+                    this.getDebugSource(event),
+                    "Received response in %sms for request event from upstream: %s <- %s".formatted(
+                        (System.nanoTime() - startTime) / 1_000_000.0,
+                        eventId,
+                        PRProtocol.PROXY_SERVER_ID
+                    )
+                );
+                return response;
+            });
     }
 
-    private void handlePlanetEventDebug(@NotNull ProtocolEvent event, @NotNull String msg) {
-        if (event.getClass().getSimpleName().toLowerCase().contains("planet"))
-            debugLogger.debug(DebugSourceImpl.PLANET_EVENTS, msg);
+    private static String getEventId(PREvent event) {
+        return event.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(event));
     }
 }

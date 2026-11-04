@@ -9,7 +9,7 @@ import com.planetrealms.protocol.annotation.PRJsonAdapter;
 import com.planetrealms.protocol.annotation.PRListener;
 import com.planetrealms.protocol.annotation.PRRemoteListener;
 import com.planetrealms.protocol.command.AbstractUsageCommandTree;
-import com.planetrealms.protocol.event.ProtocolEvent;
+import com.planetrealms.protocol.event.BackendBoundEvent;
 import com.planetrealms.reflections.Reflections;
 import com.planetrealms.reflections.scanners.Scanners;
 import com.planetrealms.reflections.util.ClasspathHelper;
@@ -147,7 +147,7 @@ public class PRAnnotationsReflection {
         }
     }
 
-    private static <E extends ProtocolEvent, R> void registerRemoteListener(
+    private static <E extends BackendBoundEvent, R> void registerRemoteListener(
         PRProtocolPlatform plugin,
         @NotNull Class<?> eventType,
         @NotNull EventSubscriber<?, ?> subscriber

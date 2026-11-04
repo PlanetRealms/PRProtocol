@@ -1,6 +1,6 @@
 package com.planetrealms.protocol.event.trade;
 
-import com.planetrealms.protocol.event.ProtocolEvent;
+import com.planetrealms.protocol.event.BackendBoundEvent;
 import com.planetrealms.protocol.trade.ProtocolTradeSnapshot;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ import java.util.UUID;
  */
 @RequiredArgsConstructor
 @Getter
-public class DownstreamPlayerTradeSuccessEvent extends ProtocolEvent {
+public class DownstreamPlayerTradeSuccessEvent extends BackendBoundEvent {
     private final @NotNull UUID tradeId;
     private final @NotNull UUID playerId;
     private final @NotNull ProtocolTradeSnapshot snapshot;
