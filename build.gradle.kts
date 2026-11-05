@@ -54,9 +54,6 @@ tasks {
         dependsOn(shadowJar)
     }
 
-    test {
-        useJUnitPlatform()
-    }
     compileJava {
         options.encoding = Charsets.UTF_8.name()
 
