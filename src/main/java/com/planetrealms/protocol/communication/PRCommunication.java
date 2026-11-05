@@ -24,12 +24,16 @@ public abstract sealed class PRCommunication implements RabbitMessage permits No
         final PRProtocol context = Objects.requireNonNull(PRProtocol.INSTANCE, "PRProtocol is not initialized");
         this.originInstanceId = context.getServerId();
         this.originServerType = context.getServerType();
-        this.validateOrigin();
+        // Do not validate the origin here. Gson may call this constructor while
+        // deserializing a message from a different server, before populating the
+        // received origin fields. Validate on the transport send/receive boundary.
     }
 
     /**
-     * Call on both sending and receiving boundaries. Gson can construct an object without
-     * running its Java constructor, so constructor-only checks are insufficient.
+     * Call on both sending and receiving boundaries, after origin fields have
+     * been populated. Gson may invoke this constructor before hydrating an
+     * incoming message, so validating inside the constructor rejects legitimate
+     * messages from the opposite side of the proxy/backend connection.
      */
     public final void validateOrigin() {
         final boolean shouldBeProxy = this instanceof BackendBoundEvent || this instanceof BackendBoundRequest<?>;

@@ -17,28 +17,36 @@ import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
-/** Typed messaging entry point on the proxy. */
+/**
+ * Typed messaging entry point on the proxy.
+ */
 public final class ProxyCommunicator {
 
     private final RabbitMessageBus<PRCommunication> bus;
     private final EventRegistry<PRCommunication> registry = new SimpleEventRegistry<>(PRCommunication.class);
 
     public ProxyCommunicator(
-            final String exchange,
-            final Gson gson,
-            final Channel channel,
-            final String instanceId,
-            final EventBus.EventExceptionHandler exceptionHandler
+        final String exchange,
+        final Gson gson,
+        final Channel channel,
+        final String instanceId,
+        final EventBus.EventExceptionHandler exceptionHandler
     ) {
-        if (PRProtocol.INSTANCE.getServerType() != ProtocolServerType.PROXY) {
+        if (PRProtocol.INSTANCE.getServerType() != ProtocolServerType.PROXY)
             throw new IllegalStateException("ProxyCommunicator can only be constructed on a proxy");
-        }
-        if (!PRProtocol.PROXY_SERVER_ID.equals(instanceId)) {
+        if (!PRProtocol.PROXY_SERVER_ID.equals(instanceId))
             throw new IllegalArgumentException("Proxy communicator must use the proxy instance ID");
-        }
-        this.bus = new RabbitMessageBus<>(PRCommunication.class, exchange, gson, channel,
-                instanceId, CommunicationSupport.receiving(ProxyBoundEvent.class,
-                        new SimpleEventBus<>(registry, exceptionHandler)));
+        this.bus = new RabbitMessageBus<>(
+            PRCommunication.class,
+            exchange,
+            gson,
+            channel,
+            instanceId,
+            CommunicationSupport.receiving(
+                ProxyBoundEvent.class,
+                new SimpleEventBus<>(registry, exceptionHandler)
+            )
+        );
     }
 
     public void startListening(final String proxyQueue) throws IOException {
@@ -59,21 +67,21 @@ public final class ProxyCommunicator {
     }
 
     public <R> CompletableFuture<R> requestBackend(
-            final String backendId, final BackendBoundRequest<R> request
+        final String backendId, final BackendBoundRequest<R> request
     ) {
         CommunicationSupport.ensureBackendTarget(backendId, PRProtocol.PROXY_SERVER_ID);
         return bus.request(CommunicationSupport.checked(request), backendId);
     }
 
     public <R> CompletableFuture<R> requestBackend(
-            final String backendId, final BackendBoundRequest<R> request, final int timeoutMillis
+        final String backendId, final BackendBoundRequest<R> request, final int timeoutMillis
     ) {
         CommunicationSupport.ensureBackendTarget(backendId, PRProtocol.PROXY_SERVER_ID);
         return bus.request(CommunicationSupport.checked(request), backendId, timeoutMillis);
     }
 
     public <E extends ProxyBoundEvent> EventSubscription<E, EventSubscriber<? super E, ?>> onFromBackend(
-            final Class<E> eventType, final Consumer<E> handler
+        final Class<E> eventType, final Consumer<E> handler
     ) {
         return registry.subscribe(eventType, event -> {
             event.validateOrigin();
@@ -83,7 +91,7 @@ public final class ProxyCommunicator {
     }
 
     public <R, Q extends ProxyBoundRequest<R>> void handleFromBackend(
-            final Class<Q> requestType, final RPCRequestHandler<Q, R> handler
+        final Class<Q> requestType, final RPCRequestHandler<Q, R> handler
     ) {
         bus.registerRequestHandler(requestType, request -> {
             request.validateOrigin();
