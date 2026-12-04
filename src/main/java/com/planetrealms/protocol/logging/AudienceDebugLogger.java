@@ -15,7 +15,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Collection;
 import java.util.UUID;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 @Setter
 @Getter
@@ -24,6 +23,7 @@ public class AudienceDebugLogger extends DebugLogger {
     private @Nullable String unexpectedErrorMessage;
     private @Nullable PRSound unexpectedErrorSound;
 
+    /** Original constructor; filtering happens before the sole sink. */
     public AudienceDebugLogger(
         @NotNull LogSink sink,
         @NotNull String pluginName,
@@ -33,12 +33,23 @@ public class AudienceDebugLogger extends DebugLogger {
         this.audienceSupplier = audienceSupplier;
     }
 
+    /** Console-visible logs go to consoleSink; the other logs go to suppressedSink. */
+    public AudienceDebugLogger(
+        @NotNull LogSink consoleSink,
+        @NotNull LogSink suppressedSink,
+        @NotNull String pluginName,
+        @NotNull Function<@NotNull UUID, @Nullable Audience> audienceSupplier
+    ) {
+        super(consoleSink, suppressedSink, pluginName);
+        this.audienceSupplier = audienceSupplier;
+    }
+
     // ---------- warn ----------
 
     public void warn(@NotNull DebugSource source, @Nullable UUID playerId, @NotNull String msg) {
         super.warn(source, msg);
         if (playerId != null) {
-            final Audience player = this.audienceSupplier.apply(playerId);
+            final Audience player = audienceSupplier.apply(playerId);
             if (player != null)
                 this.sendMsg(player);
         }
@@ -55,7 +66,7 @@ public class AudienceDebugLogger extends DebugLogger {
     public void error(@NotNull DebugSource source, @Nullable UUID playerId, @NotNull String msg) {
         super.error(source, msg);
         if (playerId != null) {
-            final Audience player = this.audienceSupplier.apply(playerId);
+            final Audience player = audienceSupplier.apply(playerId);
             if (player != null) {
                 this.sendMsg(player);
                 this.playSound(player);
@@ -73,10 +84,14 @@ public class AudienceDebugLogger extends DebugLogger {
 
     // ---------- error (Collection<DebugSource>, String) ----------
 
-    public void error(@NotNull Collection<@NotNull DebugSource> sources, @Nullable UUID playerId, @NotNull String msg) {
+    public void error(
+        @NotNull Collection<@NotNull DebugSource> sources,
+        @Nullable UUID playerId,
+        @NotNull String msg
+    ) {
         super.error(sources, msg);
         if (playerId != null) {
-            final Audience player = this.audienceSupplier.apply(playerId);
+            final Audience player = audienceSupplier.apply(playerId);
             if (player != null) {
                 this.sendMsg(player);
                 this.playSound(player);
@@ -102,11 +117,11 @@ public class AudienceDebugLogger extends DebugLogger {
         @NotNull DebugSource source,
         @Nullable UUID playerId,
         @NotNull String msg,
-        @Nullable Throwable t
+        @Nullable Throwable throwable
     ) {
-        super.error(source, msg, t);
+        super.error(source, msg, throwable);
         if (playerId != null) {
-            final Audience player = this.audienceSupplier.apply(playerId);
+            final Audience player = audienceSupplier.apply(playerId);
             if (player != null) {
                 this.sendMsg(player);
                 this.playSound(player);
@@ -118,9 +133,9 @@ public class AudienceDebugLogger extends DebugLogger {
         @NotNull DebugSource source,
         @Nullable Audience player,
         @NotNull String msg,
-        @Nullable Throwable t
+        @Nullable Throwable throwable
     ) {
-        super.error(source, msg, t);
+        super.error(source, msg, throwable);
         if (player != null) {
             this.sendMsg(player);
             this.playSound(player);
@@ -133,43 +148,43 @@ public class AudienceDebugLogger extends DebugLogger {
         @NotNull Collection<@NotNull DebugSource> sources,
         @Nullable UUID playerId,
         @NotNull String msg,
-        @Nullable Throwable t
+        @Nullable Throwable throwable
     ) {
-        super.error(sources, msg, t);
+        super.error(sources, msg, throwable);
         if (playerId != null) {
-            final Audience audience = this.audienceSupplier.apply(playerId);
-            if (audience != null) {
-                this.sendMsg(audience);
-                this.playSound(audience);
+            final Audience player = audienceSupplier.apply(playerId);
+            if (player != null) {
+                this.sendMsg(player);
+                this.playSound(player);
             }
         }
     }
 
     public void error(
         @NotNull Collection<@NotNull DebugSource> sources,
-        @Nullable Audience audience,
+        @Nullable Audience player,
         @NotNull String msg,
-        @Nullable Throwable t
+        @Nullable Throwable throwable
     ) {
-        super.error(sources, msg, t);
-        if (audience != null) {
-            this.sendMsg(audience);
-            this.playSound(audience);
+        super.error(sources, msg, throwable);
+        if (player != null) {
+            this.sendMsg(player);
+            this.playSound(player);
         }
     }
 
     // ---------- helpers ----------
 
-    private void sendMsg(Audience sender) {
+    private void sendMsg(@NotNull Audience recipient) {
         if (unexpectedErrorMessage != null)
-            sender.sendMessage(ColorUtils.color(
-                this.unexpectedErrorMessage,
+            recipient.sendMessage(ColorUtils.color(
+                unexpectedErrorMessage,
                 Placeholder.parsed("timestamp", String.valueOf(System.currentTimeMillis()))
             ));
     }
 
-    private void playSound(Audience player) {
-        if (this.unexpectedErrorSound != null)
-            this.unexpectedErrorSound.play(player);
+    private void playSound(@NotNull Audience recipient) {
+        if (unexpectedErrorSound != null)
+            unexpectedErrorSound.play(recipient);
     }
 }
